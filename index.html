@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="기록" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>기록 — Life Log</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --card: #0c0c0c;
+      --card-elevated: #141414;
+      --border: #242424;
+      --ink: #ffffff;
+      --muted: #8a8a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    input[type="time"],
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    input:focus, button:focus-visible {
+      outline: 1.5px solid #ffffff;
+      outline-offset: 1px;
+    }
+
+    .app-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-card.cleared {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 0 24px rgba(255, 255, 255, 0.03);
+    }
+
+    .hud-frame {
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(12, 12, 12, 0.98) 72%);
+      border: 1px solid #2b2b2b;
+      border-radius: 18px;
+    }
+    .hud-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+    .hud-tl { top: -1px; left: -1px; border-top: 2px solid #fff; border-left: 2px solid #fff; border-top-left-radius: 6px; }
+    .hud-tr { top: -1px; right: -1px; border-top: 2px solid #fff; border-right: 2px solid #fff; border-top-right-radius: 6px; }
+    .hud-bl { bottom: -1px; left: -1px; border-bottom: 2px solid #fff; border-left: 2px solid #fff; border-bottom-left-radius: 6px; }
+    .hud-br { bottom: -1px; right: -1px; border-bottom: 2px solid #fff; border-right: 2px solid #fff; border-bottom-right-radius: 6px; }
+
+    .app-input-box {
+      background-color: #161616;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .app-input-box:focus-within {
+      border-color: #ffffff;
+      background-color: #1c1c1c;
+    }
+
+    .check-square {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid #555555;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .check-square.checked {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: #000000;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+    }
+
+    .exp-seg {
+      height: 8px;
+      border-radius: 2px;
+      background-color: #1f1f1f;
+      border: 1px solid #2a2a2a;
+      transition: all 0.25s ease;
+    }
+    .exp-seg.filled {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-item {
+      color: #666666;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+    .nav-item.active {
+      color: #ffffff;
+    }
+    .nav-item:active {
+      transform: scale(0.94);
+    }
+
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .heatmap-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .heatmap-cell:hover {
+      transform: scale(1.18);
+      outline: 1px solid #ffffff;
+    }
+
+    .toast-enter {
+      animation: toastSlide 0.2s ease forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translate(-50%, 8px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-white">
+  <div class="max-w-lg mx-auto px-4 pb-28">
+    <!-- Functional Date Header (Today tab only) -->
+    <header id="dateBar" class="sticky top-0 z-30 bg-black/90 backdrop-blur-md py-3 border-b border-[#1a1a1a]">
+      <div class="relative flex items-center justify-center">
+        <div class="flex items-center gap-1 bg-[#111111] border border-[#242424] rounded-full p-1">
+          <button id="prevDateBtn" type="button" aria-label="이전 날짜" class="w-7 h-7 rounded-full hover:bg-[#222222] flex items-center justify-center text-xs text-[#a3a3a3] hover:text-white">&lt;</button>
+          <input
+            id="datePicker"
+            type="date"
+            aria-label="날짜 선택"
+            class="h-7 px-1.5 text-xs font-medium mono bg-transparent text-white border-0 focus:outline-none"
+          />
+          <button id="nextDateBtn" type="button" aria-label="다음 날짜" class="w-7 h-7 rounded-full hover:bg-[#222222] flex items-center justify-center text-xs text-[#a3a3a3] hover:text-white">&gt;</button>
+        </div>
+        <button id="soundToggleBtn" type="button" aria-label="효과음 켜기/끄기" class="absolute right-0 w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white"></button>
+      </div>
+    </header>
+
+    <!-- TAB 1: TODAY LOG -->
+    <main id="tab-today" class="pt-4 space-y-3.5">
+      <!-- CENTRAL BIG LEVEL HUD (Today tab only) -->
+      <section id="levelHud" class="hud-frame px-5 py-5 text-center">
+        <span class="hud-corner hud-tl"></span>
+        <span class="hud-corner hud-tr"></span>
+        <span class="hud-corner hud-bl"></span>
+        <span class="hud-corner hud-br"></span>
+
+        <div id="levelLabel" class="text-5xl font-black tracking-tight mono text-white leading-none">LV.1</div>
+
+        <!-- 10-Segment Game EXP Bar -->
+        <div id="expSegments" class="mt-4 grid grid-cols-10 gap-1.5 max-w-xs mx-auto" aria-label="경험치 게이지"></div>
+        <div class="mt-2 flex items-center justify-center gap-3 text-[11px] mono text-[#666666]">
+          <span id="expText">0/10</span>
+          <span class="text-[#2a2a2a]">·</span>
+          <span id="dailyCompletionText">0/6</span>
+        </div>
+      </section>
+
+      <!-- Unified Top Timer Bar -->
+      <section class="app-card px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="inline-flex bg-[#161616] border border-[#262626] rounded-full p-0.5">
+            <button type="button" data-timer-target="exercise" class="timer-target-btn px-2.5 py-1 rounded-full text-xs font-medium bg-white text-black">운동</button>
+            <button type="button" data-timer-target="study" class="timer-target-btn px-2.5 py-1 rounded-full text-xs font-medium text-[#8a8a8a] hover:text-white">공부</button>
+          </div>
+          <button type="button" id="openFocusBtn" aria-label="풀스크린 집중 타이머" class="flex items-center gap-1.5 text-xl font-bold mono tracking-tight text-white hover:opacity-80">
+            <span id="timerDisplay">00:00:00</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="timerToggleBtn" class="px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-[#e5e5e5] active:scale-95">시작</button>
+          <button type="button" id="timerSaveBtn" class="hidden px-3 py-1.5 rounded-full bg-[#242424] text-white text-xs font-medium hover:bg-[#333333] active:scale-95">반영</button>
+          <button type="button" id="timerResetBtn" aria-label="타이머 초기화" class="hidden text-sm leading-none text-[#666666] hover:text-white px-1.5">&times;</button>
+        </div>
+      </section>
+
+      <!-- 1. Merged Sleep Card -->
+      <section id="cardSleep" class="app-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span id="dotSleep" class="w-2 h-2 rounded-sm bg-[#333333] transition-colors"></span>
+            <span class="text-sm font-bold text-white">수면</span>
+            <span id="sleepDurationDisplay" class="text-xs mono text-[#a3a3a3]"></span>
+          </div>
+          <button type="button" data-clear="sleepBoth" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="app-input-box px-3 py-2">
+            <label for="inputWake" class="block text-[11px] text-[#8a8a8a] mb-0.5">기상</label>
+            <input id="inputWake" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
+          </div>
+          <div class="app-input-box px-3 py-2">
+            <label for="inputSleep" class="block text-[11px] text-[#8a8a8a] mb-0.5">취침</label>
+            <input id="inputSleep" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2x2 Grid for Phone, Spend, Exercise, Study -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- 휴대폰 -->
+        <section id="cardPhone" class="app-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span id="dotPhone" class="w-2 h-2 rounded-sm bg-[#333333] transition-colors"></span>
+              <span class="text-sm font-bold text-white">휴대폰</span>
+            </div>
+            <button type="button" data-clear="phoneMin" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 app-input-box flex items-center px-3 h-11">
+              <input id="inputPhoneH" type="number" min="0" max="24" placeholder="0" aria-label="휴대폰 사용 시간(시)" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+              <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">시</span>
+            </div>
+            <div class="flex-1 app-input-box flex items-center px-3 h-11">
+              <input id="inputPhoneM" type="number" min="0" max="59" placeholder="0" aria-label="휴대폰 사용 시간(분)" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+              <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">분</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 소비 -->
+        <section id="cardSpend" class="app-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span id="dotSpend" class="w-2 h-2 rounded-sm bg-[#333333] transition-colors"></span>
+              <label for="inputSpend" class="text-sm font-bold text-white">소비</label>
+            </div>
+            <button type="button" data-clear="spend" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+          </div>
+          <div class="app-input-box flex items-center px-3 h-11">
+            <input id="inputSpend" type="number" min="0" step="100" placeholder="0" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+            <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">원</span>
+          </div>
+          <div class="mt-1.5 flex justify-end">
+            <span id="spendFormatted" class="text-[11px] mono text-[#8a8a8a]"></span>
+          </div>
+        </section>
+
+        <!-- 운동 -->
+        <section id="cardExercise" class="app-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span id="dotExercise" class="w-2 h-2 rounded-sm bg-[#333333] transition-colors"></span>
+              <span class="text-sm font-bold text-white">운동</span>
+            </div>
+            <button type="button" data-clear="exerciseMin" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 app-input-box flex items-center px-3 h-11">
+              <input id="inputExerciseH" type="number" min="0" max="24" placeholder="0" aria-label="운동 시간(시)" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+              <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">시</span>
+            </div>
+            <div class="flex-1 app-input-box flex items-center px-3 h-11">
+              <input id="inputExerciseM" type="number" min="0" max="59" placeholder="0" aria-label="운동 시간(분)" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+              <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">분</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 공부 -->
+        <section id="cardStudy" class="app-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span id="dotStudy" class="w-2 h-2 rounded-sm bg-[#333333] transition-colors"></span>
+              <span class="text-sm font-bold text-white">공부</span>
+            </div>
+            <button type="button" data-clear="studyMin" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 app-input-box flex items-center px-3 h-11">
+              <input id="inputStudyH" type="number" min="0" max="24" placeholder="0" aria-label="공부 시간(시)" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+              <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">시</span>
+            </div>
+            <div class="flex-1 app-input-box flex items-center px-3 h-11">
+              <input id="inputStudyM" type="number" min="0" max="59" placeholder="0" aria-label="공부 시간(분)" class="w-full text-sm font-medium mono text-right bg-transparent text-white focus:outline-none" />
+              <span class="ml-1 text-xs text-[#666666] whitespace-nowrap">분</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Quests Card -->
+      <section class="app-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-white">퀘스트</h2>
+          <span id="checklistProgress" class="text-xs mono text-[#8a8a8a]">0 / 0</span>
+        </div>
+
+        <form id="addChecklistForm" class="flex gap-2 mb-3">
+          <input
+            id="newChecklistInput"
+            type="text"
+            maxlength="60"
+            placeholder="퀘스트 추가"
+            class="flex-1 h-10 px-3.5 app-input-box text-sm text-white placeholder-[#555555]"
+          />
+          <button type="submit" aria-label="추가" class="h-10 px-4 rounded-xl bg-white text-black text-sm font-bold hover:bg-[#e5e5e5] active:scale-95 whitespace-nowrap">+</button>
+        </form>
+
+        <ul id="checklistContainer" class="divide-y divide-[#1f1f1f]"></ul>
+      </section>
+
+      <!-- 1-line memo -->
+      <section class="app-card p-3">
+        <input
+          id="inputMemo"
+          type="text"
+          maxlength="120"
+          placeholder="메모"
+          aria-label="한 줄 메모"
+          class="w-full h-10 px-3.5 app-input-box text-sm text-white placeholder-[#555555]"
+        />
+      </section>
+    </main>
+
+    <!-- TAB 2: COMBINED STATS + CALENDAR + HISTORY -->
+    <main id="tab-stats" class="hidden pt-5 space-y-4">
+      <!-- 12-week Calendar Heatmap -->
+      <section class="app-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-[#8a8a8a]">12주</span>
+          <span id="heatmapHoverInfo" class="text-[11px] mono text-[#8a8a8a]"></span>
+        </div>
+        <div id="heatmapGrid" class="grid grid-flow-col grid-rows-7 gap-1.5"></div>
+        <div class="mt-3 flex items-center justify-end gap-1">
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#181818] border border-[#242424]"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#3f3f3f]"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#7a7a7a]"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#bdbdbd]"></span>
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-[#ffffff]"></span>
+        </div>
+      </section>
+
+      <!-- Period Filter & Summary Cards -->
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-white">통계</h2>
+        <div class="inline-flex bg-[#111111] border border-[#262626] rounded-full p-0.5">
+          <button type="button" data-period="7" class="period-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-black">7일</button>
+          <button type="button" data-period="30" class="period-btn px-3 py-1 rounded-full text-xs font-medium text-[#8a8a8a]">30일</button>
+          <button type="button" data-period="0" class="period-btn px-3 py-1 rounded-full text-xs font-medium text-[#8a8a8a]">전체</button>
+        </div>
+      </div>
+
+      <div id="statsSummaryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+      <!-- Trend Chart -->
+      <section class="app-card p-4">
+        <div class="flex flex-wrap gap-1.5 mb-4" id="chartMetricButtons">
+          <button type="button" data-metric="study" class="metric-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-black">공부</button>
+          <button type="button" data-metric="exercise" class="metric-btn px-3 py-1 rounded-full text-xs bg-[#181818] text-[#8a8a8a]">운동</button>
+          <button type="button" data-metric="phone" class="metric-btn px-3 py-1 rounded-full text-xs bg-[#181818] text-[#8a8a8a]">휴대폰</button>
+          <button type="button" data-metric="spend" class="metric-btn px-3 py-1 rounded-full text-xs bg-[#181818] text-[#8a8a8a]">소비</button>
+          <button type="button" data-metric="sleep" class="metric-btn px-3 py-1 rounded-full text-xs bg-[#181818] text-[#8a8a8a]">수면</button>
+          <button type="button" data-metric="checklist" class="metric-btn px-3 py-1 rounded-full text-xs bg-[#181818] text-[#8a8a8a]">퀘스트</button>
+        </div>
+        <div class="relative h-56">
+          <canvas id="statsChart"></canvas>
+        </div>
+        <p id="chartEmptyNotice" class="hidden text-center text-xs text-[#666666] py-8">기록 없음</p>
+      </section>
+
+      <!-- All Records + Export (CSV / JSON) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <h2 class="text-sm font-bold text-white">기록 <span id="historyTotalDays" class="mono text-[#8a8a8a] font-normal ml-1">0일</span></h2>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="exportCsvBtn" type="button" class="px-3 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-[#e5e5e5]">CSV</button>
+          <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-xs font-medium text-white hover:border-white">백업</button>
+          <label for="importJsonInput" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-xs font-medium text-white hover:border-white cursor-pointer">불러오기</label>
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+          <button id="openResetModalBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#141414] border border-[#262626] text-xs text-[#8a8a8a] hover:border-white hover:text-white">초기화</button>
+        </div>
+      </div>
+
+      <section class="app-card px-4">
+        <div id="historyList" class="divide-y divide-[#1f1f1f]"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom App Navigation Bar (2 Tabs: 오늘 | 통계) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-black/95 backdrop-blur-md border-t border-[#1e1e1e] safe-bottom" aria-label="하단 메뉴">
+    <div class="max-w-lg mx-auto grid grid-cols-2 h-16">
+      <button type="button" data-tab="today" class="nav-item active flex flex-col items-center justify-center gap-1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span class="text-[11px] font-medium">오늘</span>
+      </button>
+      <button type="button" data-tab="stats" class="nav-item flex flex-col items-center justify-center gap-1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="text-[11px] font-medium">통계</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Focus Timer Overlay -->
+  <div id="focusOverlay" class="hidden fixed inset-0 z-50 bg-black flex flex-col items-center justify-between p-6 safe-bottom">
+    <div class="w-full max-w-lg flex items-center justify-between pt-2">
+      <div class="inline-flex bg-[#161616] border border-[#262626] rounded-full p-0.5">
+        <button type="button" data-timer-target="exercise" class="timer-target-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-black">운동</button>
+        <button type="button" data-timer-target="study" class="timer-target-btn px-3 py-1.5 rounded-full text-xs font-medium text-[#8a8a8a] hover:text-white">공부</button>
+      </div>
+      <button type="button" id="closeFocusBtn" aria-label="집중 타이머 닫기" class="w-9 h-9 rounded-full bg-[#141414] border border-[#262626] hover:border-white flex items-center justify-center text-lg text-[#a3a3a3] hover:text-white">&times;</button>
+    </div>
+
+    <div class="text-center select-none">
+      <div id="focusTimerDisplay" class="text-6xl sm:text-7xl font-black mono tracking-tight text-white">00:00:00</div>
+    </div>
+
+    <div class="w-full max-w-xs flex items-center justify-center gap-3 pb-6">
+      <button type="button" id="focusToggleBtn" class="flex-1 h-12 rounded-full bg-white text-black text-sm font-bold hover:bg-[#e5e5e5] active:scale-95">시작</button>
+      <button type="button" id="focusSaveBtn" class="hidden h-12 px-6 rounded-full bg-[#242424] text-white text-sm font-semibold hover:bg-[#333333] active:scale-95">반영</button>
+      <button type="button" id="focusResetBtn" aria-label="타이머 초기화" class="hidden w-12 h-12 rounded-full bg-[#141414] border border-[#262626] text-lg text-[#8a8a8a] hover:text-white flex items-center justify-center">&times;</button>
+    </div>
+  </div>
+
+  <!-- In-page Modal -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-[#141414] border border-[#2c2c2c] rounded-2xl w-full max-w-sm p-5">
+      <h3 id="modalTitle" class="text-sm font-bold text-white">확인</h3>
+      <p id="modalDesc" class="text-xs text-[#8a8a8a] mt-2 leading-relaxed"></p>
+      <div id="modalInputWrap" class="hidden mt-3">
+        <input id="modalInput" type="text" maxlength="60" class="w-full h-10 px-3.5 app-input-box text-sm text-white" />
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1f1f1f] text-xs font-medium text-[#a3a3a3] hover:text-white">취소</button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-white text-black text-xs font-semibold hover:bg-[#e5e5e5]">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-white text-black px-4 py-2 rounded-full text-xs font-bold z-50 whitespace-nowrap shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bw_life_log_v1';
+      const DEFAULT_CHECKLIST = [
+        { id: 'chk_1', text: '물 1.5L 마시기' },
+        { id: 'chk_2', text: '스트레칭 10분' },
+        { id: 'chk_3', text: '책 10쪽 읽기' }
+      ];
+
+      function getTodayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(dateStr, delta) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        const ny = dt.getFullYear();
+        const nm = String(dt.getMonth() + 1).padStart(2, '0');
+        const nd = String(dt.getDate()).padStart(2, '0');
+        return `${ny}-${nm}-${nd}`;
+      }
+
+      function getWeekdayKo(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+        return days[new Date(y, m - 1, d).getDay()];
+      }
+
+      function formatDuration(mins) {
+        if (mins === null || mins === undefined || Number.isNaN(mins)) return '-';
+        const m = Math.round(mins);
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        if (h === 0) return `${rem}분`;
+        if (rem === 0) return `${h}시간`;
+        return `${h}시간 ${rem}분`;
+      }
+
+      function formatWon(val) {
+        if (val === null || val === undefined || Number.isNaN(val)) return '-';
+        return `${Math.round(val).toLocaleString('ko-KR')}원`;
+      }
+
+      function parseTimeToMin(timeStr) {
+        if (!timeStr || !timeStr.includes(':')) return null;
+        const [h, m] = timeStr.split(':').map(Number);
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function calcSleepDuration(sleepTime, wakeTime) {
+        const s = parseTimeToMin(sleepTime);
+        const w = parseTimeToMin(wakeTime);
+        if (s === null || w === null) return null;
+        let diff = w - s;
+        if (diff <= 0) diff += 1440;
+        return diff;
+      }
+
+      function emptyRecord() {
+        return {
+          sleepTime: '',
+          wakeTime: '',
+          phoneMin: null,
+          spend: null,
+          exerciseMin: null,
+          studyMin: null,
+          checkedIds: [],
+          memo: ''
+        };
+      }
+
+      function hasAnyData(rec) {
+        if (!rec) return false;
+        return (
+          rec.sleepTime !== '' ||
+          rec.wakeTime !== '' ||
+          rec.phoneMin !== null ||
+          rec.spend !== null ||
+          rec.exerciseMin !== null ||
+          rec.studyMin !== null ||
+          (rec.checkedIds && rec.checkedIds.length > 0) ||
+          (rec.memo && rec.memo.trim() !== '')
+        );
+      }
+
+      function countFilledMetrics(rec) {
+        if (!rec) return 0;
+        let c = 0;
+        if (rec.sleepTime) c++;
+        if (rec.wakeTime) c++;
+        if (rec.phoneMin !== null && rec.phoneMin !== undefined) c++;
+        if (rec.spend !== null && rec.spend !== undefined) c++;
+        if (rec.exerciseMin !== null && rec.exerciseMin !== undefined) c++;
+        if (rec.studyMin !== null && rec.studyMin !== undefined) c++;
+        return c;
+      }
+
+      function getCheckRate(rec) {
+        if (!rec || state.checklistItems.length === 0) return null;
+        if (!hasAnyData(rec)) return null;
+        const validIds = new Set(state.checklistItems.map((i) => i.id));
+        const checked = (rec.checkedIds || []).filter((id) => validIds.has(id)).length;
+        return (checked / state.checklistItems.length) * 100;
+      }
+
+      let state = {
+        selectedDate: getTodayStr(),
+        activeTab: 'today',
+        statsPeriod: 7,
+        statsMetric: 'study',
+        checklistItems: [...DEFAULT_CHECKLIST],
+        records: {},
+        soundEnabled: true,
+        timer: { target: 'exercise', running: false, startedAt: null, elapsedMs: 0 }
+      };
+
+      let lastKnownLevel = 1;
+      let chartInstance = null;
+      let toastTimer = null;
+      let timerInterval = null;
+      let modalConfirmCallback = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (Array.isArray(parsed.checklistItems)) {
+                state.checklistItems = parsed.checklistItems;
+              }
+              if (parsed.records && typeof parsed.records === 'object') {
+                state.records = parsed.records;
+              }
+              if (typeof parsed.soundEnabled === 'boolean') {
+                state.soundEnabled = parsed.soundEnabled;
+              }
+              if (parsed.timer && typeof parsed.timer === 'object') {
+                state.timer = { ...state.timer, ...parsed.timer };
+              }
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+        lastKnownLevel = calcLevelStats().level;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            checklistItems: state.checklistItems,
+            records: state.records,
+            soundEnabled: state.soundEnabled,
+            timer: state.timer
+          }));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      let audioCtx = null;
+      function playFeedback(type) {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          try {
+            navigator.vibrate(type === 'levelup' ? [20, 35, 35] : 12);
+          } catch (e) {}
+        }
+        if (!state.soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          if (type === 'levelup') {
+            [523.25, 659.25, 783.99].forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+              gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.18);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.08);
+              osc.stop(now + idx * 0.08 + 0.19);
+            });
+          } else {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(type === 'check' ? 660 : 480, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          }
+        } catch (e) {}
+      }
+
+      function renderSoundBtn() {
+        const btn = document.getElementById('soundToggleBtn');
+        if (!btn) return;
+        btn.innerHTML = state.soundEnabled
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        el.classList.add('toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          el.classList.remove('toast-enter');
+        }, 2000);
+      }
+
+      function getRecord(dateStr) {
+        return state.records[dateStr] || emptyRecord();
+      }
+
+      function updateRecord(dateStr, updater) {
+        const prev = getRecord(dateStr);
+        const next = { ...prev, ...updater };
+        if (hasAnyData(next)) {
+          state.records[dateStr] = next;
+        } else {
+          delete state.records[dateStr];
+        }
+        saveState();
+        const newLevel = calcLevelStats().level;
+        if (newLevel > lastKnownLevel) {
+          playFeedback('levelup');
+          showToast(`LEVEL UP · LV.${newLevel}`);
+        }
+        lastKnownLevel = newLevel;
+        renderLevelHud();
+        renderDailyStatus();
+      }
+
+      function calcLevelStats() {
+        let points = 0;
+        const dates = Object.keys(state.records);
+        for (const d of dates) {
+          const r = state.records[d];
+          if (!r) continue;
+          points += countFilledMetrics(r);
+          if (Array.isArray(r.checkedIds)) {
+            points += r.checkedIds.length;
+          }
+        }
+        const level = Math.floor(points / 10) + 1;
+        const expStep = points % 10;
+        return { level, expStep };
+      }
+
+      function renderLevelHud() {
+        const { level, expStep } = calcLevelStats();
+        document.getElementById('levelLabel').textContent = `LV.${level}`;
+        document.getElementById('expText').textContent = `${expStep}/10`;
+
+        const segContainer = document.getElementById('expSegments');
+        let segHtml = '';
+        for (let i = 0; i < 10; i++) {
+          segHtml += `<div class="exp-seg ${i < expStep ? 'filled' : ''}"></div>`;
+        }
+        segContainer.innerHTML = segHtml;
+      }
+
+      function renderDateBar() {
+        const picker = document.getElementById('datePicker');
+        picker.value = state.selectedDate;
+        const dateBar = document.getElementById('dateBar');
+        dateBar.classList.toggle('hidden', state.activeTab !== 'today');
+      }
+
+      function setCardState(cardId, dotId, isActive) {
+        const card = document.getElementById(cardId);
+        const dot = document.getElementById(dotId);
+        if (card) card.classList.toggle('cleared', isActive);
+        if (dot) {
+          dot.classList.toggle('bg-white', isActive);
+          dot.classList.toggle('bg-[#333333]', !isActive);
+        }
+      }
+
+      function renderDailyStatus() {
+        const rec = getRecord(state.selectedDate);
+        document.getElementById('dailyCompletionText').textContent = `${countFilledMetrics(rec)}/6`;
+
+        setCardState('cardSleep', 'dotSleep', Boolean(rec.sleepTime && rec.wakeTime));
+        setCardState('cardPhone', 'dotPhone', rec.phoneMin !== null && rec.phoneMin !== undefined);
+        setCardState('cardSpend', 'dotSpend', rec.spend !== null && rec.spend !== undefined);
+        setCardState('cardExercise', 'dotExercise', rec.exerciseMin !== null && rec.exerciseMin !== undefined);
+        setCardState('cardStudy', 'dotStudy', rec.studyMin !== null && rec.studyMin !== undefined);
+
+        const dur = calcSleepDuration(rec.sleepTime, rec.wakeTime);
+        document.getElementById('sleepDurationDisplay').textContent = dur !== null ? formatDuration(dur) : '';
+
+        document.getElementById('spendFormatted').textContent =
+          rec.spend !== null && rec.spend !== undefined ? formatWon(rec.spend) : '';
+
+        const validIds = new Set(state.checklistItems.map((i) => i.id));
+        const checkedCount = (rec.checkedIds || []).filter((id) => validIds.has(id)).length;
+        document.getElementById('checklistProgress').textContent = `${checkedCount} / ${state.checklistItems.length}`;
+      }
+
+      function populateTodayInputs() {
+        const rec = getRecord(state.selectedDate);
+        document.getElementById('inputSleep').value = rec.sleepTime || '';
+        document.getElementById('inputWake').value = rec.wakeTime || '';
+
+        const setHM = (hId, mId, totalMin) => {
+          const hEl = document.getElementById(hId);
+          const mEl = document.getElementById(mId);
+          if (totalMin === null || totalMin === undefined) {
+            hEl.value = '';
+            mEl.value = '';
+          } else {
+            hEl.value = Math.floor(totalMin / 60);
+            mEl.value = totalMin % 60;
+          }
+        };
+
+        setHM('inputPhoneH', 'inputPhoneM', rec.phoneMin);
+        setHM('inputExerciseH', 'inputExerciseM', rec.exerciseMin);
+        setHM('inputStudyH', 'inputStudyM', rec.studyMin);
+
+        document.getElementById('inputSpend').value = rec.spend !== null && rec.spend !== undefined ? rec.spend : '';
+        document.getElementById('inputMemo').value = rec.memo || '';
+
+        renderChecklist();
+        renderDailyStatus();
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById('checklistContainer');
+        const rec = getRecord(state.selectedDate);
+        const checkedSet = new Set(rec.checkedIds || []);
+
+        if (state.checklistItems.length === 0) {
+          container.innerHTML = `<li class="py-6 text-center text-xs text-[#666666]">퀘스트 없음</li>`;
+          return;
+        }
+
+        container.innerHTML = state.checklistItems.map((item) => {
+          const isChecked = checkedSet.has(item.id);
+          return `
+            <li class="py-3 flex items-center justify-between gap-3">
+              <button type="button" data-toggle-check="${item.id}" class="flex-1 flex items-center gap-3 text-left active:scale-[0.99]">
+                <span class="check-square ${isChecked ? 'checked' : ''}">
+                  ${isChecked ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+                </span>
+                <span class="text-sm ${isChecked ? 'line-through text-[#555555]' : 'text-white'}">${escapeHtml(item.text)}</span>
+              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-edit-check="${item.id}" aria-label="수정" class="text-xs text-[#555555] hover:text-white px-1">&#9998;</button>
+                <button type="button" data-delete-check="${item.id}" aria-label="삭제" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function getFilteredDatesForStats() {
+        const allDates = Object.keys(state.records).filter((d) => hasAnyData(state.records[d])).sort();
+        if (state.statsPeriod === 0) return allDates;
+        const today = getTodayStr();
+        const start = addDays(today, -(state.statsPeriod - 1));
+        return allDates.filter((d) => d >= start && d <= today);
+      }
+
+      function renderHeatmap() {
+        const grid = document.getElementById('heatmapGrid');
+        if (!grid) return;
+        const today = getTodayStr();
+        const [ty, tm, td] = today.split('-').map(Number);
+        const todayObj = new Date(ty, tm - 1, td);
+        const endOffset = 6 - todayObj.getDay();
+        const totalCells = 84;
+        const startOffset = endOffset - (totalCells - 1);
+
+        let html = '';
+        for (let i = startOffset; i <= endOffset; i++) {
+          const d = addDays(today, i);
+          if (d > today) {
+            html += `<div class="heatmap-cell bg-transparent pointer-events-none"></div>`;
+            continue;
+          }
+          const rec = state.records[d];
+          const filled = countFilledMetrics(rec);
+          const checkedCount = rec && Array.isArray(rec.checkedIds) ? rec.checkedIds.length : 0;
+          const score = filled + (checkedCount > 0 ? 1 : 0);
+
+          let bgClass = 'bg-[#181818] border border-[#242424]';
+          if (score >= 6) bgClass = 'bg-[#ffffff]';
+          else if (score >= 4) bgClass = 'bg-[#bdbdbd]';
+          else if (score >= 2) bgClass = 'bg-[#7a7a7a]';
+          else if (score >= 1) bgClass = 'bg-[#3f3f3f]';
+
+          const isTodayRing = d === today ? 'ring-1 ring-white ring-offset-1 ring-offset-black' : '';
+          html += `<button type="button" data-heatmap-date="${d}" data-heatmap-count="${filled}" aria-label="${d} (${filled}/6)" class="heatmap-cell ${bgClass} ${isTodayRing}"></button>`;
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderStatsTab() {
+        renderHeatmap();
+
+        document.querySelectorAll('.period-btn').forEach((btn) => {
+          const active = Number(btn.dataset.period) === state.statsPeriod;
+          btn.className = `period-btn px-3 py-1 rounded-full text-xs font-medium ${active ? 'bg-white text-black' : 'text-[#8a8a8a] hover:text-white'}`;
+        });
+
+        document.querySelectorAll('.metric-btn').forEach((btn) => {
+          const active = btn.dataset.metric === state.statsMetric;
+          btn.className = `metric-btn px-3 py-1 rounded-full text-xs font-medium ${active ? 'bg-white text-black' : 'bg-[#181818] text-[#8a8a8a] hover:text-white'}`;
+        });
+
+        const dates = getFilteredDatesForStats();
+        const sleepVals = [], phoneVals = [], spendVals = [], exVals = [], studyVals = [], checkVals = [];
+
+        for (const d of dates) {
+          const r = state.records[d];
+          const sd = calcSleepDuration(r.sleepTime, r.wakeTime);
+          if (sd !== null) sleepVals.push(sd);
+          if (r.phoneMin !== null && r.phoneMin !== undefined) phoneVals.push(r.phoneMin);
+          if (r.spend !== null && r.spend !== undefined) spendVals.push(r.spend);
+          if (r.exerciseMin !== null && r.exerciseMin !== undefined) exVals.push(r.exerciseMin);
+          if (r.studyMin !== null && r.studyMin !== undefined) studyVals.push(r.studyMin);
+          const cr = getCheckRate(r);
+          if (cr !== null) checkVals.push(cr);
+        }
+
+        const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
+        const sum = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) : null);
+
+        const cards = [
+          { title: '수면', main: formatDuration(avg(sleepVals)), sub: `${sleepVals.length}일` },
+          { title: '휴대폰', main: formatDuration(avg(phoneVals)), sub: phoneVals.length ? `총 ${formatDuration(sum(phoneVals))}` : '-' },
+          { title: '소비', main: formatWon(avg(spendVals)), sub: spendVals.length ? `총 ${formatWon(sum(spendVals))}` : '-' },
+          { title: '운동', main: formatDuration(avg(exVals)), sub: exVals.length ? `총 ${formatDuration(sum(exVals))}` : '-' },
+          { title: '공부', main: formatDuration(avg(studyVals)), sub: studyVals.length ? `총 ${formatDuration(sum(studyVals))}` : '-' },
+          { title: '퀘스트', main: checkVals.length ? `${Math.round(avg(checkVals))}%` : '-', sub: `${dates.length}일` }
+        ];
+
+        document.getElementById('statsSummaryGrid').innerHTML = cards.map((c) => `
+          <div class="app-card p-3.5">
+            <div class="text-xs text-[#8a8a8a]">${c.title}</div>
+            <div class="mt-1 text-lg font-bold mono text-white">${c.main}</div>
+            <div class="mt-0.5 text-[11px] text-[#555555] mono">${c.sub}</div>
+          </div>
+        `).join('');
+
+        renderStatsChart(dates);
+        renderHistoryList();
+      }
+
+      function renderStatsChart(dates) {
+        const canvas = document.getElementById('statsChart');
+        const emptyNotice = document.getElementById('chartEmptyNotice');
+
+        if (chartInstance) {
+          chartInstance.destroy();
+          chartInstance = null;
+        }
+
+        if (dates.length === 0) {
+          canvas.parentElement.classList.add('hidden');
+          emptyNotice.classList.remove('hidden');
+          return;
+        }
+
+        canvas.parentElement.classList.remove('hidden');
+        emptyNotice.classList.add('hidden');
+
+        const labels = dates.map((d) => d.slice(5));
+        let unitLabel = '';
+        let chartType = 'bar';
+        const data = dates.map((d) => {
+          const r = state.records[d];
+          switch (state.statsMetric) {
+            case 'sleep': {
+              unitLabel = '시간';
+              chartType = 'line';
+              const sd = calcSleepDuration(r.sleepTime, r.wakeTime);
+              return sd !== null ? Number((sd / 60).toFixed(1)) : null;
+            }
+            case 'phone':
+              unitLabel = '분';
+              return r.phoneMin !== null && r.phoneMin !== undefined ? r.phoneMin : null;
+            case 'spend':
+              unitLabel = '원';
+              return r.spend !== null && r.spend !== undefined ? r.spend : null;
+            case 'exercise':
+              unitLabel = '분';
+              return r.exerciseMin !== null && r.exerciseMin !== undefined ? r.exerciseMin : null;
+            case 'study':
+              unitLabel = '분';
+              return r.studyMin !== null && r.studyMin !== undefined ? r.studyMin : null;
+            case 'checklist': {
+              unitLabel = '%';
+              chartType = 'line';
+              const cr = getCheckRate(r);
+              return cr !== null ? Math.round(cr) : null;
+            }
+            default:
+              return null;
+          }
+        });
+
+        chartInstance = new Chart(canvas.getContext('2d'), {
+          type: chartType,
+          data: {
+            labels,
+            datasets: [{
+              data,
+              backgroundColor: chartType === 'bar' ? '#ffffff' : 'rgba(255,255,255,0.08)',
+              borderColor: '#ffffff',
+              borderWidth: chartType === 'line' ? 2 : 0,
+              borderRadius: chartType === 'bar' ? 4 : 0,
+              pointBackgroundColor: '#ffffff',
+              pointRadius: 3,
+              fill: chartType === 'line',
+              tension: 0.25,
+              maxBarThickness: 24
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#ffffff',
+                titleColor: '#000000',
+                bodyColor: '#000000',
+                displayColors: false,
+                callbacks: {
+                  label: (ctx) => {
+                    const v = ctx.parsed.y;
+                    if (v === null || v === undefined) return '기록 없음';
+                    if (unitLabel === '원') return `${v.toLocaleString('ko-KR')}원`;
+                    return `${v}${unitLabel}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: '#777777', font: { size: 11 } }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: '#1e1e1e' },
+                ticks: { color: '#777777', font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+
+      function renderHistoryList() {
+        const dates = Object.keys(state.records).filter((d) => hasAnyData(state.records[d])).sort().reverse();
+        document.getElementById('historyTotalDays').textContent = `${dates.length}일`;
+        const container = document.getElementById('historyList');
+
+        if (dates.length === 0) {
+          container.innerHTML = `<div class="py-10 text-center text-xs text-[#666666]">기록 없음</div>`;
+          return;
+        }
+
+        container.innerHTML = dates.map((d) => {
+          const r = state.records[d];
+          const dur = calcSleepDuration(r.sleepTime, r.wakeTime);
+          const rate = getCheckRate(r);
+          const parts = [];
+          if (r.sleepTime || r.wakeTime) parts.push(`수면 ${r.wakeTime || '?'}~${r.sleepTime || '?'}${dur !== null ? ` (${formatDuration(dur)})` : ''}`);
+          if (r.phoneMin !== null && r.phoneMin !== undefined) parts.push(`휴대폰 ${formatDuration(r.phoneMin)}`);
+          if (r.spend !== null && r.spend !== undefined) parts.push(`소비 ${formatWon(r.spend)}`);
+          if (r.exerciseMin !== null && r.exerciseMin !== undefined) parts.push(`운동 ${formatDuration(r.exerciseMin)}`);
+          if (r.studyMin !== null && r.studyMin !== undefined) parts.push(`공부 ${formatDuration(r.studyMin)}`);
+          if (rate !== null) parts.push(`퀘스트 ${Math.round(rate)}%`);
+
+          return `
+            <button type="button" data-jump-date="${d}" class="w-full py-3.5 text-left hover:bg-[#171717] px-2 -mx-2 rounded-xl transition-colors flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold mono text-white">${d} <span class="font-normal text-xs text-[#8a8a8a] ml-1">${getWeekdayKo(d)}</span></span>
+                <span class="text-xs text-[#666666]">&gt;</span>
+              </div>
+              <div class="text-xs text-[#8a8a8a] mono leading-relaxed">${parts.join(' · ')}</div>
+              ${r.memo ? `<div class="text-xs text-[#d4d4d4] mt-0.5">"${escapeHtml(r.memo)}"</div>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.getElementById('tab-today').classList.toggle('hidden', tabName !== 'today');
+        document.getElementById('tab-stats').classList.toggle('hidden', tabName !== 'stats');
+        renderDateBar();
+        if (tabName === 'today') populateTodayInputs();
+        if (tabName === 'stats') renderStatsTab();
+      }
+
+      function selectDate(dateStr) {
+        if (!dateStr) return;
+        state.selectedDate = dateStr;
+        renderDateBar();
+        if (state.activeTab === 'today') populateTodayInputs();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function openModal({ title, desc, showInput, initialValue, confirmText, onConfirm }) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalDesc').textContent = desc;
+        const wrap = document.getElementById('modalInputWrap');
+        const input = document.getElementById('modalInput');
+        wrap.classList.toggle('hidden', !showInput);
+        if (showInput) {
+          input.value = initialValue || '';
+          setTimeout(() => input.focus(), 20);
+        }
+        document.getElementById('modalConfirmBtn').textContent = confirmText || '확인';
+        modalConfirmCallback = onConfirm;
+        document.getElementById('modalOverlay').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('modalOverlay').classList.add('hidden');
+        modalConfirmCallback = null;
+      }
+
+      function readHM(hId, mId) {
+        const hRaw = document.getElementById(hId).value;
+        const mRaw = document.getElementById(mId).value;
+        if (hRaw === '' && mRaw === '') return null;
+        const h = Math.max(0, parseInt(hRaw || '0', 10) || 0);
+        const m = Math.max(0, parseInt(mRaw || '0', 10) || 0);
+        return h * 60 + m;
+      }
+
+      function formatClock(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const sec = String(totalSec % 60).padStart(2, '0');
+        return `${h}:${m}:${sec}`;
+      }
+
+      function getTimerElapsedMs() {
+        const t = state.timer;
+        return t.running && t.startedAt ? t.elapsedMs + (Date.now() - t.startedAt) : t.elapsedMs;
+      }
+
+      function renderTimers() {
+        const t = state.timer;
+        const ms = getTimerElapsedMs();
+        const clockStr = formatClock(ms);
+
+        document.querySelectorAll('.timer-target-btn').forEach((btn) => {
+          const active = btn.dataset.timerTarget === t.target;
+          btn.className = `timer-target-btn px-2.5 py-1 rounded-full text-xs font-medium ${active ? 'bg-white text-black' : 'text-[#8a8a8a] hover:text-white'}`;
+        });
+
+        const dispEl = document.getElementById('timerDisplay');
+        const focusDispEl = document.getElementById('focusTimerDisplay');
+        if (dispEl) dispEl.textContent = clockStr;
+        if (focusDispEl) focusDispEl.textContent = clockStr;
+
+        const toggleEl = document.getElementById('timerToggleBtn');
+        const focusToggleEl = document.getElementById('focusToggleBtn');
+        if (toggleEl) {
+          toggleEl.textContent = t.running ? '정지' : '시작';
+          toggleEl.className = t.running
+            ? 'px-3.5 py-1.5 rounded-full bg-[#242424] border border-white text-white text-xs font-bold active:scale-95'
+            : 'px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-[#e5e5e5] active:scale-95';
+        }
+        if (focusToggleEl) {
+          focusToggleEl.textContent = t.running ? '정지' : '시작';
+          focusToggleEl.className = t.running
+            ? 'flex-1 h-12 rounded-full bg-[#242424] border border-white text-white text-sm font-bold active:scale-95'
+            : 'flex-1 h-12 rounded-full bg-white text-black text-sm font-bold hover:bg-[#e5e5e5] active:scale-95';
+        }
+
+        const canSave = ms >= 1000 && !t.running;
+        ['timerSaveBtn', 'timerResetBtn', 'focusSaveBtn', 'focusResetBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', !canSave);
+        });
+      }
+
+      function syncTimerInterval() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        if (state.timer.running) {
+          timerInterval = setInterval(renderTimers, 250);
+        }
+      }
+
+      function toggleTimer() {
+        const t = state.timer;
+        if (t.running) {
+          t.elapsedMs = getTimerElapsedMs();
+          t.running = false;
+          t.startedAt = null;
+        } else {
+          t.running = true;
+          t.startedAt = Date.now();
+        }
+        playFeedback('tap');
+        saveState();
+        renderTimers();
+        syncTimerInterval();
+      }
+
+      function saveTimer() {
+        const ms = getTimerElapsedMs();
+        const addMin = Math.max(1, Math.round(ms / 60000));
+        const target = state.timer.target;
+        const field = target === 'exercise' ? 'exerciseMin' : 'studyMin';
+        const label = target === 'exercise' ? '운동' : '공부';
+        const curr = getRecord(state.selectedDate)[field] || 0;
+        const next = curr + addMin;
+        state.timer = { target, running: false, startedAt: null, elapsedMs: 0 };
+        updateRecord(state.selectedDate, { [field]: next });
+        populateTodayInputs();
+        renderTimers();
+        syncTimerInterval();
+        playFeedback('check');
+        showToast(`${label} +${addMin}분`);
+      }
+
+      function resetTimer() {
+        state.timer = { target: state.timer.target, running: false, startedAt: null, elapsedMs: 0 };
+        saveState();
+        renderTimers();
+        syncTimerInterval();
+      }
+
+      function csvEscape(val) {
+        const str = val === null || val === undefined ? '' : String(val);
+        if (/[",\n\r]/.test(str)) return `"${str.replace(/"/g, '""')}"`;
+        return str;
+      }
+
+      function exportCsv() {
+        const dates = Object.keys(state.records).filter((d) => hasAnyData(state.records[d])).sort();
+        if (dates.length === 0) {
+          showToast('내보낼 기록이 없습니다');
+          return;
+        }
+        const headers = ['날짜', '기상', '취침', '수면(분)', '휴대폰(분)', '소비(원)', '운동(분)', '공부(분)', '퀘스트(%)', '메모'];
+        const rows = [headers.join(',')];
+        for (const d of dates) {
+          const r = state.records[d];
+          const dur = calcSleepDuration(r.sleepTime, r.wakeTime);
+          const rate = getCheckRate(r);
+          rows.push([
+            d,
+            r.wakeTime || '',
+            r.sleepTime || '',
+            dur !== null ? dur : '',
+            r.phoneMin !== null && r.phoneMin !== undefined ? r.phoneMin : '',
+            r.spend !== null && r.spend !== undefined ? r.spend : '',
+            r.exerciseMin !== null && r.exerciseMin !== undefined ? r.exerciseMin : '',
+            r.studyMin !== null && r.studyMin !== undefined ? r.studyMin : '',
+            rate !== null ? Math.round(rate) : '',
+            csvEscape(r.memo || '')
+          ].join(','));
+        }
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `life-log-${getTodayStr()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV 저장됨');
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('prevDateBtn').addEventListener('click', () => selectDate(addDays(state.selectedDate, -1)));
+        document.getElementById('nextDateBtn').addEventListener('click', () => selectDate(addDays(state.selectedDate, 1)));
+        document.getElementById('datePicker').addEventListener('change', (e) => selectDate(e.target.value));
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          saveState();
+          renderSoundBtn();
+          if (state.soundEnabled) playFeedback('tap');
+          showToast(state.soundEnabled ? '효과음 켜짐' : '효과음 꺼짐');
+        });
+
+        // Timer & Focus overlay controls
+        document.querySelectorAll('.timer-target-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.timer.target = btn.dataset.timerTarget;
+            playFeedback('tap');
+            saveState();
+            renderTimers();
+          });
+        });
+
+        document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
+        document.getElementById('focusToggleBtn').addEventListener('click', toggleTimer);
+        document.getElementById('timerSaveBtn').addEventListener('click', saveTimer);
+        document.getElementById('focusSaveBtn').addEventListener('click', () => {
+          saveTimer();
+          document.getElementById('focusOverlay').classList.add('hidden');
+        });
+        document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+        document.getElementById('focusResetBtn').addEventListener('click', resetTimer);
+
+        document.getElementById('openFocusBtn').addEventListener('click', () => {
+          document.getElementById('focusOverlay').classList.remove('hidden');
+          renderTimers();
+        });
+        document.getElementById('closeFocusBtn').addEventListener('click', () => {
+          document.getElementById('focusOverlay').classList.add('hidden');
+        });
+
+        // Metric inputs
+        document.getElementById('inputSleep').addEventListener('input', (e) => {
+          updateRecord(state.selectedDate, { sleepTime: e.target.value });
+        });
+        document.getElementById('inputWake').addEventListener('input', (e) => {
+          updateRecord(state.selectedDate, { wakeTime: e.target.value });
+        });
+
+        ['inputPhoneH', 'inputPhoneM'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', () => {
+            updateRecord(state.selectedDate, { phoneMin: readHM('inputPhoneH', 'inputPhoneM') });
+          });
+        });
+        ['inputExerciseH', 'inputExerciseM'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', () => {
+            updateRecord(state.selectedDate, { exerciseMin: readHM('inputExerciseH', 'inputExerciseM') });
+          });
+        });
+        ['inputStudyH', 'inputStudyM'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', () => {
+            updateRecord(state.selectedDate, { studyMin: readHM('inputStudyH', 'inputStudyM') });
+          });
+        });
+
+        document.getElementById('inputSpend').addEventListener('input', (e) => {
+          const val = e.target.value === '' ? null : Math.max(0, parseInt(e.target.value, 10) || 0);
+          updateRecord(state.selectedDate, { spend: val });
+        });
+
+        document.querySelectorAll('[data-clear]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const field = btn.dataset.clear;
+            if (field === 'sleepBoth') {
+              updateRecord(state.selectedDate, { sleepTime: '', wakeTime: '' });
+            } else {
+              const patch = {};
+              patch[field] = null;
+              updateRecord(state.selectedDate, patch);
+            }
+            populateTodayInputs();
+          });
+        });
+
+        document.getElementById('inputMemo').addEventListener('input', (e) => {
+          updateRecord(state.selectedDate, { memo: e.target.value });
+        });
+
+        document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('newChecklistInput');
+          const text = input.value.trim();
+          if (!text) return;
+          state.checklistItems.push({ id: `chk_${Date.now()}`, text });
+          input.value = '';
+          saveState();
+          renderChecklist();
+          renderDailyStatus();
+        });
+
+        document.getElementById('checklistContainer').addEventListener('click', (e) => {
+          const toggleBtn = e.target.closest('[data-toggle-check]');
+          if (toggleBtn) {
+            const id = toggleBtn.dataset.toggleCheck;
+            const rec = getRecord(state.selectedDate);
+            const set = new Set(rec.checkedIds || []);
+            if (set.has(id)) set.delete(id);
+            else set.add(id);
+            playFeedback('check');
+            updateRecord(state.selectedDate, { checkedIds: Array.from(set) });
+            renderChecklist();
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-check]');
+          if (editBtn) {
+            const id = editBtn.dataset.editCheck;
+            const item = state.checklistItems.find((i) => i.id === id);
+            if (!item) return;
+            openModal({
+              title: '퀘스트 수정',
+              desc: '항목 이름을 수정합니다.',
+              showInput: true,
+              initialValue: item.text,
+              confirmText: '저장',
+              onConfirm: () => {
+                const newVal = document.getElementById('modalInput').value.trim();
+                if (newVal) {
+                  item.text = newVal;
+                  saveState();
+                  renderChecklist();
+                }
+                closeModal();
+              }
+            });
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-check]');
+          if (delBtn) {
+            const id = delBtn.dataset.deleteCheck;
+            state.checklistItems = state.checklistItems.filter((i) => i.id !== id);
+            saveState();
+            renderChecklist();
+            renderDailyStatus();
+          }
+        });
+
+        // Stats tab controls
+        document.querySelectorAll('.period-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.statsPeriod = Number(btn.dataset.period);
+            renderStatsTab();
+          });
+        });
+
+        document.getElementById('chartMetricButtons').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-metric]');
+          if (!btn) return;
+          state.statsMetric = btn.dataset.metric;
+          renderStatsTab();
+        });
+
+        document.getElementById('heatmapGrid').addEventListener('mouseover', (e) => {
+          const cell = e.target.closest('[data-heatmap-date]');
+          if (!cell) return;
+          document.getElementById('heatmapHoverInfo').textContent = `${cell.dataset.heatmapDate} · ${cell.dataset.heatmapCount}/6`;
+        });
+        document.getElementById('heatmapGrid').addEventListener('click', (e) => {
+          const cell = e.target.closest('[data-heatmap-date]');
+          if (!cell) return;
+          state.selectedDate = cell.dataset.heatmapDate;
+          switchTab('today');
+        });
+
+        document.getElementById('historyList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-jump-date]');
+          if (!btn) return;
+          state.selectedDate = btn.dataset.jumpDate;
+          switchTab('today');
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const payload = JSON.stringify({
+            exportedAt: new Date().toISOString(),
+            checklistItems: state.checklistItems,
+            records: state.records
+          }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `life-log-${getTodayStr()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('백업을 저장했습니다');
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (parsed && typeof parsed === 'object' && parsed.records) {
+                if (Array.isArray(parsed.checklistItems)) state.checklistItems = parsed.checklistItems;
+                state.records = parsed.records;
+                saveState();
+                lastKnownLevel = calcLevelStats().level;
+                renderLevelHud();
+                renderStatsTab();
+                showToast('백업을 불러왔습니다');
+              } else {
+                showToast('올바른 백업 파일이 아닙니다');
+              }
+            } catch (err) {
+              showToast('파일을 읽을 수 없습니다');
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('openResetModalBtn').addEventListener('click', () => {
+          openModal({
+            title: '전체 초기화',
+            desc: '저장된 모든 기록이 삭제됩니다.',
+            showInput: false,
+            confirmText: '초기화',
+            onConfirm: () => {
+              state.records = {};
+              state.checklistItems = [...DEFAULT_CHECKLIST];
+              saveState();
+              lastKnownLevel = 1;
+              renderLevelHud();
+              renderStatsTab();
+              closeModal();
+              showToast('초기화했습니다');
+            }
+          });
+        });
+
+        document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+          if (e.target.id === 'modalOverlay') closeModal();
+        });
+        document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+          if (modalConfirmCallback) modalConfirmCallback();
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderSoundBtn();
+      renderLevelHud();
+      renderDateBar();
+      populateTodayInputs();
+      renderTimers();
+      syncTimerInterval();
+    })();
+  </script>
+</body>
+</html>
