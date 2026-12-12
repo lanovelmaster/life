@@ -128,6 +128,107 @@
     .hud-frame.hud-tier-3 .hud-bl::after { bottom: 4px; left: 4px; }
     .hud-frame.hud-tier-3 .hud-br::after { bottom: 4px; right: 4px; }
 
+    /* HUD Tier 4 (LV.15~29): Grid Core */
+    .hud-frame.hud-tier-4 {
+      border-color: #d4d4d4;
+      box-shadow: inset 0 0 0 3px #000000, inset 0 0 0 4px #666666, 0 0 36px rgba(255, 255, 255, 0.16);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.14) 0%, rgba(10,10,10,0.98) 76%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+    .hud-frame.hud-tier-4 .hud-corner { width: 18px; height: 18px; border-width: 2.5px; }
+
+    /* HUD Tier 5 (LV.30~49): Chrome Aura */
+    .hud-frame.hud-tier-5 {
+      border-color: #ffffff;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -2px 0 rgba(255,255,255,0.2), 0 0 42px rgba(255,255,255,0.2);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.18) 0%, rgba(8,8,8,0.98) 72%);
+    }
+    .hud-frame.hud-tier-5 .hud-corner { width: 20px; height: 20px; border-width: 3px; }
+
+    /* HUD Tier 6 (LV.50~99): Pulse Core */
+    @keyframes hudPulseGlow {
+      0%, 100% { box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px #777, 0 0 32px rgba(255,255,255,0.18); }
+      50% { box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px #fff, 0 0 48px rgba(255,255,255,0.3); }
+    }
+    .hud-frame.hud-tier-6 {
+      border-color: #ffffff;
+      animation: hudPulseGlow 3.2s ease-in-out infinite;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.2) 0%, rgba(6,6,6,0.99) 74%);
+      background-size: 10px 10px, 100% 100%;
+    }
+    .hud-frame.hud-tier-6 .hud-corner { width: 22px; height: 22px; border-width: 3px; }
+    .hud-frame.hud-tier-6 .hud-corner::after {
+      content: ''; position: absolute; width: 5px; height: 5px; background: #fff; border-radius: 1px;
+    }
+    .hud-frame.hud-tier-6 .hud-tl::after { top: 4px; left: 4px; }
+    .hud-frame.hud-tier-6 .hud-tr::after { top: 4px; right: 4px; }
+    .hud-frame.hud-tier-6 .hud-bl::after { bottom: 4px; left: 4px; }
+    .hud-frame.hud-tier-6 .hud-br::after { bottom: 4px; right: 4px; }
+
+    /* HUD Tier 7 (LV.100~499): Master Crown */
+    .hud-frame.hud-tier-7 {
+      border-color: #ffffff;
+      animation: hudPulseGlow 2.6s ease-in-out infinite;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.24) 0%, rgba(4,4,4,0.99) 74%);
+      background-size: 14px 14px, 14px 14px, 100% 100%;
+    }
+    .hud-frame.hud-tier-7::before {
+      content: '◆';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #000000;
+      color: #ffffff;
+      padding: 0 8px;
+      font-size: 11px;
+      line-height: 16px;
+    }
+    .hud-frame.hud-tier-7 .hud-corner { width: 24px; height: 24px; border-width: 3px; }
+
+    /* HUD Tier 8 (LV.500~999): Transcendent Frame */
+    @keyframes hudShimmer {
+      0% { background-position: 0% 50%, 0 0, 0 0; }
+      100% { background-position: 200% 50%, 0 0, 0 0; }
+    }
+    .hud-frame.hud-tier-8 {
+      border-color: #ffffff;
+      box-shadow: inset 0 0 0 3px #000000, inset 0 0 0 5px #ffffff, 0 0 56px rgba(255, 255, 255, 0.32);
+      background-image:
+        linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.14) 50%, transparent 70%),
+        radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.28) 0%, #000000 76%);
+      background-size: 200% 100%, 10px 10px, 100% 100%;
+      animation: hudShimmer 4s linear infinite;
+    }
+    .hud-frame.hud-tier-8::before {
+      content: '◆ 999 ◆';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #000000;
+      color: #ffffff;
+      padding: 0 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 18px;
+      border: 1px solid #ffffff;
+      border-radius: 999px;
+    }
+    .hud-frame.hud-tier-8 .hud-corner { width: 26px; height: 26px; border-width: 3.5px; }
+
     @keyframes levelFlashAnim {
       0% { opacity: 0.45; }
       100% { opacity: 0; }
@@ -256,8 +357,24 @@
       border-color: #000000;
       box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #737373, 0 6px 24px rgba(0, 0, 0, 0.08);
     }
-    body.theme-light .hud-frame.hud-tier-3 .hud-corner::after {
+    body.theme-light .hud-frame.hud-tier-3 .hud-corner::after,
+    body.theme-light .hud-frame.hud-tier-6 .hud-corner::after {
       background: #000000;
+    }
+    body.theme-light .hud-frame.hud-tier-4,
+    body.theme-light .hud-frame.hud-tier-5,
+    body.theme-light .hud-frame.hud-tier-6,
+    body.theme-light .hud-frame.hud-tier-7,
+    body.theme-light .hud-frame.hud-tier-8 {
+      border-color: #000000;
+      box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #525252, 0 8px 28px rgba(0, 0, 0, 0.12);
+      animation: none;
+    }
+    body.theme-light .hud-frame.hud-tier-7::before,
+    body.theme-light .hud-frame.hud-tier-8::before {
+      background: #ffffff;
+      color: #000000;
+      border-color: #000000;
     }
     body.theme-light .app-input-box {
       background-color: #f0f0f0;
@@ -309,24 +426,64 @@
       background-color: #000000 !important;
       color: #ffffff !important;
     }
+
+    /* Compact / Single-Card Large Input Mode */
+    .focus-card-large {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.25rem !important;
+    }
+    .focus-card-large > div:first-child {
+      margin-bottom: 0 !important;
+    }
+    .focus-card-large > .grid,
+    .focus-card-large > .flex:not(:first-child),
+    .focus-card-large > .app-input-box {
+      flex: 1;
+      height: auto;
+    }
+    .focus-card-large .app-input-box {
+      height: 100%;
+      padding: 0.85rem 1.1rem;
+    }
+    #cardSleep.focus-card-large .app-input-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .focus-card-large input[type="number"],
+    .focus-card-large input[type="time"] {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .focus-card-large #inputMemo {
+      flex: 1;
+      height: 100%;
+      font-size: 1.15rem;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-black text-white">
   <div class="max-w-lg mx-auto px-4 pb-28">
     <!-- Functional Date Header (Today tab only) -->
     <header id="dateBar" class="sticky top-0 z-30 bg-black/90 backdrop-blur-md py-3 border-b border-[#1a1a1a]">
-      <div class="relative flex items-center justify-center">
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1 bg-[#111111] border border-[#242424] rounded-full p-1">
           <button id="prevDateBtn" type="button" aria-label="이전 날짜" class="w-7 h-7 rounded-full hover:bg-[#222222] flex items-center justify-center text-xs text-[#a3a3a3] hover:text-white">&lt;</button>
           <input
             id="datePicker"
             type="date"
             aria-label="날짜 선택"
-            class="h-7 px-1.5 text-xs font-medium mono bg-transparent text-white border-0 focus:outline-none"
+            class="h-7 px-1 text-xs font-medium mono bg-transparent text-white border-0 focus:outline-none"
           />
           <button id="nextDateBtn" type="button" aria-label="다음 날짜" class="w-7 h-7 rounded-full hover:bg-[#222222] flex items-center justify-center text-xs text-[#a3a3a3] hover:text-white">&gt;</button>
         </div>
-        <div class="absolute right-0 flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="compactModeBtn" type="button" aria-label="단일 입력 모드 전환" title="단일 입력 모드 전환" class="w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white transition-all"></button>
           <button id="themeToggleBtn" type="button" aria-label="블랙/화이트 모드 전환" title="블랙/화이트 모드 전환" class="w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white transition-all"></button>
           <button id="soundToggleBtn" type="button" aria-label="효과음 켜기/끄기" class="w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white transition-all"></button>
         </div>
@@ -354,24 +511,34 @@
       </section>
 
       <!-- Unified Top Timer Bar -->
-      <section class="app-card px-4 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
+      <section class="app-card px-3 py-2.5 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-2 min-w-0">
           <div class="inline-flex bg-[#161616] border border-[#262626] rounded-full p-0.5 shrink-0">
-            <button type="button" data-timer-target="exercise" class="timer-target-btn px-2 py-1 rounded-full text-[11px] font-medium bg-white text-black">운동</button>
-            <button type="button" data-timer-target="study" class="timer-target-btn px-2 py-1 rounded-full text-[11px] font-medium text-[#8a8a8a] hover:text-white">공부</button>
-            <button type="button" data-timer-target="sleep" class="timer-target-btn px-2 py-1 rounded-full text-[11px] font-medium text-[#8a8a8a] hover:text-white">수면</button>
+            <button type="button" data-timer-target="exercise" class="timer-target-btn px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-white text-black">운동</button>
+            <button type="button" data-timer-target="study" class="timer-target-btn px-1.5 py-0.5 rounded-full text-[11px] font-medium text-[#8a8a8a] hover:text-white">공부</button>
+            <button type="button" data-timer-target="sleep" class="timer-target-btn px-1.5 py-0.5 rounded-full text-[11px] font-medium text-[#8a8a8a] hover:text-white">수면</button>
           </div>
-          <button type="button" id="openFocusBtn" aria-label="풀스크린 집중 타이머" class="flex items-center gap-1 text-lg sm:text-xl font-bold mono tracking-tight text-white hover:opacity-80">
+          <button type="button" id="openFocusBtn" aria-label="풀스크린 집중 타이머" class="flex items-center gap-1 text-sm sm:text-base font-bold mono tracking-tight text-white hover:opacity-80 whitespace-nowrap shrink-0">
             <span id="timerDisplay">00:00:00</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
           </button>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="timerToggleBtn" class="px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-[#e5e5e5] active:scale-95">시작</button>
-          <button type="button" id="timerSaveBtn" class="hidden px-3 py-1.5 rounded-full bg-[#242424] text-white text-xs font-medium hover:bg-[#333333] active:scale-95">반영</button>
-          <button type="button" id="timerResetBtn" aria-label="타이머 초기화" class="hidden text-sm leading-none text-[#666666] hover:text-white px-1.5">&times;</button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" id="timerToggleBtn" class="px-2.5 py-1 rounded-full bg-white text-black text-[11px] font-bold hover:bg-[#e5e5e5] active:scale-95 whitespace-nowrap">시작</button>
+          <button type="button" id="timerSaveBtn" class="hidden px-2.5 py-1 rounded-full bg-[#242424] text-white text-[11px] font-medium hover:bg-[#333333] active:scale-95 whitespace-nowrap">반영</button>
+          <button type="button" id="timerResetBtn" aria-label="타이머 초기화" class="hidden text-sm leading-none text-[#666666] hover:text-white px-1">&times;</button>
         </div>
       </section>
+
+      <!-- Single-Card Input Selector (Compact Mode) -->
+      <div id="inputSelectorBar" class="hidden grid grid-cols-6 gap-1 bg-[#111111] border border-[#242424] rounded-2xl p-1">
+        <button type="button" data-input-key="sleep" class="input-sel-btn py-1.5 rounded-xl text-[11px] font-medium bg-white text-black">수면</button>
+        <button type="button" data-input-key="phone" class="input-sel-btn py-1.5 rounded-xl text-[11px] font-medium text-[#8a8a8a] hover:text-white">휴대폰</button>
+        <button type="button" data-input-key="spend" class="input-sel-btn py-1.5 rounded-xl text-[11px] font-medium text-[#8a8a8a] hover:text-white">소비</button>
+        <button type="button" data-input-key="exercise" class="input-sel-btn py-1.5 rounded-xl text-[11px] font-medium text-[#8a8a8a] hover:text-white">운동</button>
+        <button type="button" data-input-key="study" class="input-sel-btn py-1.5 rounded-xl text-[11px] font-medium text-[#8a8a8a] hover:text-white">공부</button>
+        <button type="button" data-input-key="memo" class="input-sel-btn py-1.5 rounded-xl text-[11px] font-medium text-[#8a8a8a] hover:text-white">메모</button>
+      </div>
 
       <!-- 1. Merged Sleep Card -->
       <section id="cardSleep" class="app-card p-4">
@@ -399,7 +566,7 @@
       </section>
 
       <!-- 2x2 Grid for Phone, Spend, Exercise, Study -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div id="metricsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- 휴대폰 -->
         <section id="cardPhone" class="app-card p-4">
           <div class="flex items-center justify-between mb-3">
@@ -483,7 +650,7 @@
       </div>
 
       <!-- 1-line memo -->
-      <section class="app-card p-3">
+      <section id="cardMemo" class="app-card p-3">
         <input
           id="inputMemo"
           type="text"
@@ -613,7 +780,7 @@
     </div>
 
     <div class="text-center select-none">
-      <div id="focusTimerDisplay" class="text-6xl sm:text-7xl font-black mono tracking-tight text-white">00:00:00</div>
+      <div id="focusTimerDisplay" class="text-5xl sm:text-6xl font-black mono tracking-tight text-white">00:00:00</div>
     </div>
 
     <div class="w-full max-w-xs flex items-center justify-center gap-3 pb-6">
@@ -623,18 +790,18 @@
     </div>
   </div>
 
-  <!-- Level & Rank Popup Modal -->
+  <!-- Level Popup Modal -->
   <div id="levelModalOverlay" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="hud-frame w-full max-w-sm p-6 text-center">
+    <div class="hud-frame w-full max-w-sm max-h-[82vh] overflow-y-auto overflow-x-hidden p-5 text-center">
       <span class="hud-corner hud-tl"></span>
       <span class="hud-corner hud-tr"></span>
       <span class="hud-corner hud-bl"></span>
       <span class="hud-corner hud-br"></span>
 
-      <button type="button" id="closeLevelModalBtn" aria-label="닫기" class="absolute top-3.5 right-4 text-lg leading-none text-[#666666] hover:text-white">&times;</button>
+      <button type="button" id="closeLevelModalBtn" aria-label="닫기" class="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-lg leading-none text-[#8a8a8a] hover:text-white">&times;</button>
 
-      <div id="rankTitleDisplay" class="text-2xl font-black tracking-tight text-white">관찰자</div>
-      <div id="rankLevelSub" class="mt-1 text-xs mono text-[#8a8a8a]">LV.1 · 0 / 10 EXP</div>
+      <div id="rankTitleDisplay" class="text-3xl font-black tracking-tight mono text-white">LV.1</div>
+      <div id="rankLevelSub" class="mt-1 text-xs mono text-[#8a8a8a]">0 / 10 EXP</div>
       <div id="hudTierBadge" class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-[#161616] border border-[#2a2a2a] text-[10px] mono text-[#a3a3a3]">HUD TIER 1 · 단일 프레임</div>
 
       <div class="mt-4 grid grid-cols-2 gap-2 text-left">
@@ -669,17 +836,16 @@
         <div id="badgeGrid" class="grid grid-cols-4 gap-1.5"></div>
       </div>
 
-      <div id="rankTierList" class="mt-3 space-y-1.5 text-left max-h-32 overflow-y-auto"></div>
-
-      <div class="mt-4 pt-3 border-t border-[#1e1e1e] text-[11px] text-[#666666] leading-relaxed">
+      <div class="mt-3 pt-3 border-t border-[#1e1e1e] text-[11px] text-[#666666] leading-relaxed">
         기록·퀘스트 +1 · 운동·공부 30분+ +2 · 올클리어 +2 · 연속 +1~3
       </div>
+
     </div>
   </div>
 
   <!-- Level-Up 3-Choice Perk Modal -->
   <div id="levelUpModalOverlay" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="hud-frame hud-tier-2 w-full max-w-sm p-6 text-center">
+    <div class="hud-frame hud-tier-2 w-full max-w-sm max-h-[82vh] overflow-y-auto overflow-x-hidden p-5 text-center">
       <span class="hud-corner hud-tl"></span>
       <span class="hud-corner hud-tr"></span>
       <span class="hud-corner hud-bl"></span>
@@ -822,6 +988,8 @@
         records: {},
         soundEnabled: true,
         lightMode: false,
+        compactMode: true,
+        activeInputKey: 'sleep',
         unlockedBadges: [],
         perks: {},
         claimedLevel: 1,
@@ -849,6 +1017,12 @@
               if (typeof parsed.lightMode === 'boolean') {
                 state.lightMode = parsed.lightMode;
               }
+              if (typeof parsed.compactMode === 'boolean') {
+                state.compactMode = parsed.compactMode;
+              }
+              if (typeof parsed.activeInputKey === 'string') {
+                state.activeInputKey = parsed.activeInputKey;
+              }
               if (Array.isArray(parsed.unlockedBadges)) {
                 state.unlockedBadges = parsed.unlockedBadges;
               }
@@ -875,6 +1049,8 @@
             records: state.records,
             soundEnabled: state.soundEnabled,
             lightMode: state.lightMode,
+            compactMode: state.compactMode,
+            activeInputKey: state.activeInputKey,
             unlockedBadges: state.unlockedBadges,
             perks: state.perks,
             claimedLevel: state.claimedLevel,
@@ -925,6 +1101,65 @@
             osc.stop(now + 0.065);
           }
         } catch (e) {}
+      }
+
+      const INPUT_CARD_MAP = {
+        sleep: 'cardSleep',
+        phone: 'cardPhone',
+        spend: 'cardSpend',
+        exercise: 'cardExercise',
+        study: 'cardStudy',
+        memo: 'cardMemo'
+      };
+
+      function renderInputLayout() {
+        const isCompact = Boolean(state.compactMode);
+        const btn = document.getElementById('compactModeBtn');
+        if (btn) {
+          btn.style.color = isCompact ? (state.lightMode ? '#000000' : '#ffffff') : '#a3a3a3';
+          btn.innerHTML = isCompact
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="8" y1="12" x2="16" y2="12"/></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+        }
+
+        const selBar = document.getElementById('inputSelectorBar');
+        const grid = document.getElementById('metricsGrid');
+        if (selBar) selBar.classList.toggle('hidden', !isCompact);
+        if (grid) {
+          grid.classList.toggle('sm:grid-cols-2', !isCompact);
+          grid.classList.toggle('hidden', isCompact && !['phone', 'spend', 'exercise', 'study'].includes(state.activeInputKey));
+        }
+
+        const rec = getRecord(state.selectedDate);
+        const filledMap = {
+          sleep: Boolean(rec.sleepTime && rec.wakeTime),
+          phone: rec.phoneMin !== null && rec.phoneMin !== undefined,
+          spend: rec.spend !== null && rec.spend !== undefined,
+          exercise: rec.exerciseMin !== null && rec.exerciseMin !== undefined,
+          study: rec.studyMin !== null && rec.studyMin !== undefined,
+          memo: Boolean(rec.memo && rec.memo.trim() !== '')
+        };
+
+        document.querySelectorAll('.input-sel-btn').forEach((b) => {
+          const k = b.dataset.inputKey;
+          const active = k === state.activeInputKey;
+          const done = filledMap[k];
+          b.className = `input-sel-btn py-1.5 rounded-xl text-[11px] font-medium transition-all flex items-center justify-center gap-1 ${
+            active
+              ? 'bg-white text-black font-bold'
+              : done
+                ? 'text-white hover:bg-[#1a1a1a]'
+                : 'text-[#8a8a8a] hover:text-white'
+          }`;
+        });
+
+        Object.entries(INPUT_CARD_MAP).forEach(([key, cardId]) => {
+          const el = document.getElementById(cardId);
+          if (!el) return;
+          const show = !isCompact || key === state.activeInputKey;
+          el.classList.toggle('hidden', !show);
+          el.classList.toggle('focus-card-large', isCompact && key === state.activeInputKey);
+        });
       }
 
       function renderThemeMode() {
@@ -1000,6 +1235,8 @@
         return RANK_TIERS.find((t) => level >= t.minLv && level <= t.maxLv) || RANK_TIERS[0];
       }
 
+      const MAX_LEVEL = 999;
+
       function needXpForLevel(level) {
         return 10 + (level - 1) * 4;
       }
@@ -1039,8 +1276,13 @@
       }
 
       function getHudTier(level) {
-        if (level >= 6) return { tier: 3, cls: 'hud-tier-3', label: 'HUD TIER 3 · 도트 매트릭스' };
-        if (level >= 3) return { tier: 2, cls: 'hud-tier-2', label: 'HUD TIER 2 · 이중 프레임' };
+        if (level >= 500) return { tier: 8, cls: 'hud-tier-8', label: 'HUD TIER 8 · 초월 프레임' };
+        if (level >= 100) return { tier: 7, cls: 'hud-tier-7', label: 'HUD TIER 7 · 마스터 크라운' };
+        if (level >= 50)  return { tier: 6, cls: 'hud-tier-6', label: 'HUD TIER 6 · 펄스 코어' };
+        if (level >= 30)  return { tier: 5, cls: 'hud-tier-5', label: 'HUD TIER 5 · 크롬 오라' };
+        if (level >= 15)  return { tier: 4, cls: 'hud-tier-4', label: 'HUD TIER 4 · 그리드 코어' };
+        if (level >= 6)   return { tier: 3, cls: 'hud-tier-3', label: 'HUD TIER 3 · 도트 매트릭스' };
+        if (level >= 3)   return { tier: 2, cls: 'hud-tier-2', label: 'HUD TIER 2 · 이중 프레임' };
         return { tier: 1, cls: 'hud-tier-1', label: 'HUD TIER 1 · 단일 프레임' };
       }
 
@@ -1129,7 +1371,7 @@
 
           totalXp += dayXp;
           runningRemXp += dayXp;
-          while (runningRemXp >= needXpForLevel(runningLevel)) {
+          while (runningLevel < MAX_LEVEL && runningRemXp >= needXpForLevel(runningLevel)) {
             runningRemXp -= needXpForLevel(runningLevel);
             runningLevel++;
           }
@@ -1147,7 +1389,7 @@
 
         let level = 1;
         let remXp = totalXp;
-        while (remXp >= needXpForLevel(level)) {
+        while (level < MAX_LEVEL && remXp >= needXpForLevel(level)) {
           remXp -= needXpForLevel(level);
           level++;
         }
@@ -1163,7 +1405,7 @@
         const { level, currXp, needXp } = calcLevelStats();
         const hudEl = document.getElementById('levelHud');
         const tierInfo = getHudTier(level);
-        hudEl.classList.remove('hud-tier-1', 'hud-tier-2', 'hud-tier-3');
+        hudEl.classList.remove('hud-tier-1', 'hud-tier-2', 'hud-tier-3', 'hud-tier-4', 'hud-tier-5', 'hud-tier-6', 'hud-tier-7', 'hud-tier-8');
         hudEl.classList.add(tierInfo.cls);
         document.getElementById('levelLabel').textContent = `LV.${level}`;
         document.getElementById('expText').textContent = `${currXp}/${needXp}`;
@@ -1286,8 +1528,8 @@
 
       function openLevelModal() {
         const { totalXp, level, currXp, needXp, currentStreak, rank } = calcLevelStats();
-        document.getElementById('rankTitleDisplay').textContent = rank.title;
-        document.getElementById('rankLevelSub').textContent = `LV.${level} · ${currXp} / ${needXp} EXP`;
+        document.getElementById('rankTitleDisplay').textContent = `LV.${level}`;
+        document.getElementById('rankLevelSub').textContent = `${currXp} / ${needXp} EXP`;
         document.getElementById('hudTierBadge').textContent = getHudTier(level).label;
 
         const perkEntries = Object.entries(state.perks || {}).filter(([, cnt]) => cnt > 0);
@@ -1329,17 +1571,7 @@
           `;
         }).join('');
 
-        document.getElementById('rankTierList').innerHTML = RANK_TIERS.map((t) => {
-          const isCurr = t.title === rank.title;
-          const isPassed = level > t.maxLv;
-          const rangeLabel = t.maxLv >= 999 ? `LV.${t.minLv}+` : `LV.${t.minLv}~${t.maxLv}`;
-          return `
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${isCurr ? 'bg-white text-black border-white font-bold' : 'bg-[#121212] border-[#222222] text-[#777777]'}">
-              <span class="text-xs">${t.title}</span>
-              <span class="text-[11px] mono ${isCurr ? 'text-black' : isPassed ? 'text-[#555555]' : 'text-[#666666]'}">${rangeLabel}</span>
-            </div>
-          `;
-        }).join('');
+
 
         document.getElementById('levelModalOverlay').classList.remove('hidden');
       }
@@ -1350,8 +1582,8 @@
 
       function openLevelUpModal() {
         const { level } = calcLevelStats();
-        const nextClaimLv = (state.claimedLevel || 1) + 1;
-        if (nextClaimLv > level) return;
+        const nextClaimLv = Math.min(MAX_LEVEL, (state.claimedLevel || 1) + 1);
+        if (nextClaimLv > level || (state.claimedLevel || 1) >= MAX_LEVEL) return;
 
         const modal = document.getElementById('levelUpModalOverlay');
         const tierInfo = getHudTier(nextClaimLv);
@@ -1434,6 +1666,7 @@
 
         document.getElementById('spendFormatted').textContent =
           rec.spend !== null && rec.spend !== undefined ? formatWon(rec.spend) : '';
+        renderInputLayout();
 
         // Render Auto Daily Quests & Weekly Challenge
         const stats = calcLevelStats();
@@ -1829,7 +2062,7 @@
         document.querySelectorAll('.timer-target-btn').forEach((btn) => {
           const active = btn.dataset.timerTarget === t.target;
           const inFocus = Boolean(btn.closest('#focusOverlay'));
-          const padCls = inFocus ? 'px-3 py-1.5 text-xs' : 'px-2 py-1 text-[11px]';
+          const padCls = inFocus ? 'px-3 py-1.5 text-xs' : 'px-1.5 py-0.5 text-[11px]';
           btn.className = `timer-target-btn ${padCls} rounded-full font-medium ${active ? 'bg-white text-black' : 'text-[#8a8a8a] hover:text-white'}`;
         });
 
@@ -1844,8 +2077,8 @@
         if (toggleEl) {
           toggleEl.textContent = t.running ? runningLabel : '시작';
           toggleEl.className = t.running
-            ? 'px-3.5 py-1.5 rounded-full bg-[#242424] border border-white text-white text-xs font-bold active:scale-95'
-            : 'px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-[#e5e5e5] active:scale-95';
+            ? 'px-2.5 py-1 rounded-full bg-[#242424] border border-white text-white text-[11px] font-bold active:scale-95 whitespace-nowrap'
+            : 'px-2.5 py-1 rounded-full bg-white text-black text-[11px] font-bold hover:bg-[#e5e5e5] active:scale-95 whitespace-nowrap';
         }
         if (focusToggleEl) {
           focusToggleEl.textContent = t.running ? runningLabel : '시작';
@@ -1999,10 +2232,28 @@
         document.getElementById('nextDateBtn').addEventListener('click', () => selectDate(addDays(state.selectedDate, 1)));
         document.getElementById('datePicker').addEventListener('change', (e) => selectDate(e.target.value));
 
+        document.getElementById('compactModeBtn').addEventListener('click', () => {
+          state.compactMode = !state.compactMode;
+          saveState();
+          renderInputLayout();
+          playFeedback('tap');
+          showToast(state.compactMode ? '집중 입력 모드' : '전체 보기 모드');
+        });
+
+        document.querySelectorAll('.input-sel-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeInputKey = btn.dataset.inputKey;
+            saveState();
+            renderInputLayout();
+            playFeedback('tap');
+          });
+        });
+
         document.getElementById('themeToggleBtn').addEventListener('click', () => {
           state.lightMode = !state.lightMode;
           saveState();
           renderThemeMode();
+          renderInputLayout();
           if (state.activeTab === 'stats') renderStatsTab();
           playFeedback('tap');
           showToast(state.lightMode ? '화이트 모드' : '블랙 모드');
@@ -2260,6 +2511,12 @@
           }
         });
         document.getElementById('closeLevelModalBtn').addEventListener('click', closeLevelModal);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeLevelModal();
+            closeModal();
+          }
+        });
         document.getElementById('levelModalOverlay').addEventListener('click', (e) => {
           if (e.target.id === 'levelModalOverlay') closeLevelModal();
         });
@@ -2276,6 +2533,7 @@
       loadState();
       bindEvents();
       renderThemeMode();
+      renderInputLayout();
       renderSoundBtn();
       renderLevelHud();
       renderDateBar();
