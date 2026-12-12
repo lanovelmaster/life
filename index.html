@@ -94,6 +94,48 @@
     .hud-bl { bottom: -1px; left: -1px; border-bottom: 2px solid #fff; border-left: 2px solid #fff; border-bottom-left-radius: 6px; }
     .hud-br { bottom: -1px; right: -1px; border-bottom: 2px solid #fff; border-right: 2px solid #fff; border-bottom-right-radius: 6px; }
 
+    /* HUD Tier 2 (LV.3~5): Double Frame + Scanline + Glow */
+    .hud-frame.hud-tier-2 {
+      border-color: #444444;
+      box-shadow: inset 0 0 0 3px #0c0c0c, inset 0 0 0 4px #2c2c2c, 0 0 24px rgba(255, 255, 255, 0.06);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.09) 0%, rgba(12, 12, 12, 0.98) 72%);
+    }
+    .hud-frame.hud-tier-2 .hud-corner { width: 14px; height: 14px; }
+
+    /* HUD Tier 3 (LV.6+): Dot-Matrix Corners + Aura Glow + Scanline */
+    .hud-frame.hud-tier-3 {
+      border-color: #ffffff;
+      box-shadow: inset 0 0 0 3px #000000, inset 0 0 0 4px #555555, 0 0 32px rgba(255, 255, 255, 0.14);
+      background-image:
+        radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0px, rgba(255,255,255,0.028) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(10, 10, 10, 0.98) 74%);
+      background-size: 12px 12px, 100% 100%, 100% 100%;
+    }
+    .hud-frame.hud-tier-3 .hud-corner { width: 16px; height: 16px; }
+    .hud-frame.hud-tier-3 .hud-corner::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffffff;
+      border-radius: 1px;
+    }
+    .hud-frame.hud-tier-3 .hud-tl::after { top: 4px; left: 4px; }
+    .hud-frame.hud-tier-3 .hud-tr::after { top: 4px; right: 4px; }
+    .hud-frame.hud-tier-3 .hud-bl::after { bottom: 4px; left: 4px; }
+    .hud-frame.hud-tier-3 .hud-br::after { bottom: 4px; right: 4px; }
+
+    @keyframes levelFlashAnim {
+      0% { opacity: 0.45; }
+      100% { opacity: 0; }
+    }
+    .level-flash-active {
+      animation: levelFlashAnim 0.45s ease-out forwards;
+    }
+
     .app-input-box {
       background-color: #161616;
       border: 1px solid #262626;
@@ -168,6 +210,105 @@
       from { opacity: 0; transform: translate(-50%, 8px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
+
+    /* White (Light) Monochrome Mode */
+    body.theme-light {
+      color-scheme: light;
+      background-color: #ffffff;
+      color: #000000;
+    }
+    body.theme-light input[type="time"],
+    body.theme-light input[type="date"] {
+      color-scheme: light;
+    }
+    body.theme-light #dateBar {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-bottom-color: #e5e5e5;
+    }
+    body.theme-light nav {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-top-color: #e5e5e5;
+    }
+    body.theme-light .app-card {
+      background-color: #fafafa;
+      border-color: #e5e5e5;
+    }
+    body.theme-light .app-card.cleared {
+      border-color: #000000;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+    body.theme-light .hud-frame {
+      background: radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.04) 0%, #ffffff 74%);
+      border-color: #d4d4d4;
+    }
+    body.theme-light .hud-tl,
+    body.theme-light .hud-tr,
+    body.theme-light .hud-bl,
+    body.theme-light .hud-br {
+      border-color: #000000;
+    }
+    body.theme-light .hud-frame.hud-tier-2 {
+      border-color: #a3a3a3;
+      box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #d4d4d4;
+      background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 3px);
+    }
+    body.theme-light .hud-frame.hud-tier-3 {
+      border-color: #000000;
+      box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #737373, 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+    body.theme-light .hud-frame.hud-tier-3 .hud-corner::after {
+      background: #000000;
+    }
+    body.theme-light .app-input-box {
+      background-color: #f0f0f0;
+      border-color: #e5e5e5;
+      color: #000000;
+    }
+    body.theme-light .app-input-box:focus-within {
+      border-color: #000000;
+      background-color: #eaeaea;
+    }
+    body.theme-light .exp-seg {
+      background-color: #e5e5e5;
+      border-color: #d4d4d4;
+    }
+    body.theme-light .exp-seg.filled {
+      background-color: #000000;
+      border-color: #000000;
+      box-shadow: none;
+    }
+    body.theme-light .nav-item { color: #999999; }
+    body.theme-light .nav-item.active { color: #000000; }
+    body.theme-light .text-white { color: #000000 !important; }
+    body.theme-light .bg-black { background-color: #ffffff !important; }
+    body.theme-light .bg-white { background-color: #000000 !important; }
+    body.theme-light .text-black { color: #ffffff !important; }
+    body.theme-light .bg-white.text-black { background-color: #000000 !important; color: #ffffff !important; }
+    body.theme-light .bg-\[\#111111\],
+    body.theme-light .bg-\[\#121212\],
+    body.theme-light .bg-\[\#141414\],
+    body.theme-light .bg-\[\#161616\],
+    body.theme-light .bg-\[\#171717\],
+    body.theme-light .bg-\[\#181818\],
+    body.theme-light .bg-\[\#1f1f1f\],
+    body.theme-light .bg-\[\#242424\] {
+      background-color: #f0f0f0 !important;
+    }
+    body.theme-light .border-\[\#222222\],
+    body.theme-light .border-\[\#242424\],
+    body.theme-light .border-\[\#262626\],
+    body.theme-light .border-\[\#2a2a2a\],
+    body.theme-light .border-\[\#2c2c2c\],
+    body.theme-light .border-\[\#333333\] {
+      border-color: #e0e0e0 !important;
+    }
+    body.theme-light .divide-\[\#1f1f1f\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: #e5e5e5 !important;
+    }
+    body.theme-light #toast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-black text-white">
@@ -185,14 +326,17 @@
           />
           <button id="nextDateBtn" type="button" aria-label="다음 날짜" class="w-7 h-7 rounded-full hover:bg-[#222222] flex items-center justify-center text-xs text-[#a3a3a3] hover:text-white">&gt;</button>
         </div>
-        <button id="soundToggleBtn" type="button" aria-label="효과음 켜기/끄기" class="absolute right-0 w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white"></button>
+        <div class="absolute right-0 flex items-center gap-1.5">
+          <button id="themeToggleBtn" type="button" aria-label="블랙/화이트 모드 전환" title="블랙/화이트 모드 전환" class="w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white transition-all"></button>
+          <button id="soundToggleBtn" type="button" aria-label="효과음 켜기/끄기" class="w-8 h-8 rounded-full bg-[#111111] border border-[#242424] hover:border-white flex items-center justify-center text-[#a3a3a3] hover:text-white transition-all"></button>
+        </div>
       </div>
     </header>
 
     <!-- TAB 1: TODAY LOG -->
     <main id="tab-today" class="pt-4 space-y-3.5">
-      <!-- CENTRAL BIG LEVEL HUD (Today tab only) -->
-      <section id="levelHud" class="hud-frame px-5 py-5 text-center">
+      <!-- CENTRAL BIG LEVEL HUD (Today tab only, tap for rank popup) -->
+      <section id="levelHud" role="button" tabindex="0" aria-label="레벨 및 칭호 보기" class="hud-frame px-5 py-5 text-center cursor-pointer hover:border-[#444444] active:scale-[0.99] transition-all">
         <span class="hud-corner hud-tl"></span>
         <span class="hud-corner hud-tr"></span>
         <span class="hud-corner hud-bl"></span>
@@ -212,11 +356,12 @@
       <!-- Unified Top Timer Bar -->
       <section class="app-card px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <div class="inline-flex bg-[#161616] border border-[#262626] rounded-full p-0.5">
-            <button type="button" data-timer-target="exercise" class="timer-target-btn px-2.5 py-1 rounded-full text-xs font-medium bg-white text-black">운동</button>
-            <button type="button" data-timer-target="study" class="timer-target-btn px-2.5 py-1 rounded-full text-xs font-medium text-[#8a8a8a] hover:text-white">공부</button>
+          <div class="inline-flex bg-[#161616] border border-[#262626] rounded-full p-0.5 shrink-0">
+            <button type="button" data-timer-target="exercise" class="timer-target-btn px-2 py-1 rounded-full text-[11px] font-medium bg-white text-black">운동</button>
+            <button type="button" data-timer-target="study" class="timer-target-btn px-2 py-1 rounded-full text-[11px] font-medium text-[#8a8a8a] hover:text-white">공부</button>
+            <button type="button" data-timer-target="sleep" class="timer-target-btn px-2 py-1 rounded-full text-[11px] font-medium text-[#8a8a8a] hover:text-white">수면</button>
           </div>
-          <button type="button" id="openFocusBtn" aria-label="풀스크린 집중 타이머" class="flex items-center gap-1.5 text-xl font-bold mono tracking-tight text-white hover:opacity-80">
+          <button type="button" id="openFocusBtn" aria-label="풀스크린 집중 타이머" class="flex items-center gap-1 text-lg sm:text-xl font-bold mono tracking-tight text-white hover:opacity-80">
             <span id="timerDisplay">00:00:00</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
           </button>
@@ -236,16 +381,19 @@
             <span class="text-sm font-bold text-white">수면</span>
             <span id="sleepDurationDisplay" class="text-xs mono text-[#a3a3a3]"></span>
           </div>
-          <button type="button" data-clear="sleepBoth" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="copyPrevSleepBtn" class="text-[11px] text-[#666666] hover:text-white">어제</button>
+            <button type="button" data-clear="sleepBoth" aria-label="지우기" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="app-input-box px-3 py-2">
-            <label for="inputWake" class="block text-[11px] text-[#8a8a8a] mb-0.5">기상</label>
-            <input id="inputWake" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
-          </div>
-          <div class="app-input-box px-3 py-2">
             <label for="inputSleep" class="block text-[11px] text-[#8a8a8a] mb-0.5">취침</label>
             <input id="inputSleep" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
+          </div>
+          <div class="app-input-box px-3 py-2">
+            <label for="inputWake" class="block text-[11px] text-[#8a8a8a] mb-0.5">기상</label>
+            <input id="inputWake" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
           </div>
         </div>
       </section>
@@ -334,27 +482,6 @@
         </section>
       </div>
 
-      <!-- Quests Card -->
-      <section class="app-card p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-bold text-white">퀘스트</h2>
-          <span id="checklistProgress" class="text-xs mono text-[#8a8a8a]">0 / 0</span>
-        </div>
-
-        <form id="addChecklistForm" class="flex gap-2 mb-3">
-          <input
-            id="newChecklistInput"
-            type="text"
-            maxlength="60"
-            placeholder="퀘스트 추가"
-            class="flex-1 h-10 px-3.5 app-input-box text-sm text-white placeholder-[#555555]"
-          />
-          <button type="submit" aria-label="추가" class="h-10 px-4 rounded-xl bg-white text-black text-sm font-bold hover:bg-[#e5e5e5] active:scale-95 whitespace-nowrap">+</button>
-        </form>
-
-        <ul id="checklistContainer" class="divide-y divide-[#1f1f1f]"></ul>
-      </section>
-
       <!-- 1-line memo -->
       <section class="app-card p-3">
         <input
@@ -372,9 +499,15 @@
     <main id="tab-stats" class="hidden pt-5 space-y-4">
       <!-- 12-week Calendar Heatmap -->
       <section class="app-card p-4">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-medium text-[#8a8a8a]">12주</span>
-          <span id="heatmapHoverInfo" class="text-[11px] mono text-[#8a8a8a]"></span>
+        <div class="flex items-center justify-between mb-3 gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-medium text-[#8a8a8a]">12주</span>
+            <div class="inline-flex bg-[#161616] border border-[#242424] rounded-full p-0.5">
+              <button type="button" data-heatmap-mode="records" class="heatmap-mode-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-white text-black">기록</button>
+              <button type="button" data-heatmap-mode="missions" class="heatmap-mode-btn px-2 py-0.5 rounded-full text-[10px] font-medium text-[#8a8a8a]">미션</button>
+            </div>
+          </div>
+          <span id="heatmapHoverInfo" class="text-[11px] mono text-[#8a8a8a] truncate"></span>
         </div>
         <div id="heatmapGrid" class="grid grid-flow-col grid-rows-7 gap-1.5"></div>
         <div class="mt-3 flex items-center justify-end gap-1">
@@ -384,6 +517,28 @@
           <span class="w-2.5 h-2.5 rounded-[2px] bg-[#bdbdbd]"></span>
           <span class="w-2.5 h-2.5 rounded-[2px] bg-[#ffffff]"></span>
         </div>
+      </section>
+
+      <!-- Quests Card (Weekly Boss + Auto Daily Missions + Custom Quests) -->
+      <section class="app-card p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">퀘스트</h2>
+          <span id="checklistProgress" class="text-xs mono text-[#8a8a8a]">0 / 0</span>
+        </div>
+
+        <!-- Weekly Boss Challenge -->
+        <div class="bg-[#141414] border border-[#242424] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-white">주간 챌린지 · <span id="weeklyTargetLabel" class="font-normal text-[#a3a3a3]">집중 4시간</span></span>
+            <span id="weeklyProgressText" class="mono text-[#a3a3a3]">0/240분</span>
+          </div>
+          <div class="mt-2 h-1.5 bg-[#242424] rounded-full overflow-hidden">
+            <div id="weeklyProgressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Level-Scaled Auto Daily Quests -->
+        <div id="autoQuestsList" class="space-y-1.5"></div>
       </section>
 
       <!-- Period Filter & Summary Cards -->
@@ -452,6 +607,7 @@
       <div class="inline-flex bg-[#161616] border border-[#262626] rounded-full p-0.5">
         <button type="button" data-timer-target="exercise" class="timer-target-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white text-black">운동</button>
         <button type="button" data-timer-target="study" class="timer-target-btn px-3 py-1.5 rounded-full text-xs font-medium text-[#8a8a8a] hover:text-white">공부</button>
+        <button type="button" data-timer-target="sleep" class="timer-target-btn px-3 py-1.5 rounded-full text-xs font-medium text-[#8a8a8a] hover:text-white">수면</button>
       </div>
       <button type="button" id="closeFocusBtn" aria-label="집중 타이머 닫기" class="w-9 h-9 rounded-full bg-[#141414] border border-[#262626] hover:border-white flex items-center justify-center text-lg text-[#a3a3a3] hover:text-white">&times;</button>
     </div>
@@ -466,6 +622,79 @@
       <button type="button" id="focusResetBtn" aria-label="타이머 초기화" class="hidden w-12 h-12 rounded-full bg-[#141414] border border-[#262626] text-lg text-[#8a8a8a] hover:text-white flex items-center justify-center">&times;</button>
     </div>
   </div>
+
+  <!-- Level & Rank Popup Modal -->
+  <div id="levelModalOverlay" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="hud-frame w-full max-w-sm p-6 text-center">
+      <span class="hud-corner hud-tl"></span>
+      <span class="hud-corner hud-tr"></span>
+      <span class="hud-corner hud-bl"></span>
+      <span class="hud-corner hud-br"></span>
+
+      <button type="button" id="closeLevelModalBtn" aria-label="닫기" class="absolute top-3.5 right-4 text-lg leading-none text-[#666666] hover:text-white">&times;</button>
+
+      <div id="rankTitleDisplay" class="text-2xl font-black tracking-tight text-white">관찰자</div>
+      <div id="rankLevelSub" class="mt-1 text-xs mono text-[#8a8a8a]">LV.1 · 0 / 10 EXP</div>
+      <div id="hudTierBadge" class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-[#161616] border border-[#2a2a2a] text-[10px] mono text-[#a3a3a3]">HUD TIER 1 · 단일 프레임</div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2 text-left">
+        <div class="bg-[#141414] border border-[#242424] rounded-xl p-3">
+          <div class="text-[11px] text-[#666666]">누적 EXP</div>
+          <div id="rankTotalXp" class="mt-0.5 text-sm font-bold mono text-white">0</div>
+        </div>
+        <div class="bg-[#141414] border border-[#242424] rounded-xl p-3">
+          <div class="text-[11px] text-[#666666]">연속 콤보</div>
+          <div id="rankComboBonus" class="mt-0.5 text-sm font-bold mono text-white">0일</div>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-[#121212] border border-[#222222] rounded-xl p-3.5 text-left">
+        <div class="text-[11px] font-semibold text-[#8a8a8a] mb-2.5">능력치</div>
+        <div id="rankStatsList" class="space-y-2"></div>
+      </div>
+
+      <div class="mt-3 bg-[#121212] border border-[#222222] rounded-xl p-3.5 text-left">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-semibold text-[#8a8a8a]">보유 특전</span>
+          <span id="perkCountText" class="text-[11px] mono text-[#666666]">0</span>
+        </div>
+        <div id="activePerksList" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="mt-3 bg-[#121212] border border-[#222222] rounded-xl p-3.5 text-left">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-semibold text-[#8a8a8a]">업적</span>
+          <span id="badgeCountText" class="text-[11px] mono text-[#666666]">0/8</span>
+        </div>
+        <div id="badgeGrid" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <div id="rankTierList" class="mt-3 space-y-1.5 text-left max-h-32 overflow-y-auto"></div>
+
+      <div class="mt-4 pt-3 border-t border-[#1e1e1e] text-[11px] text-[#666666] leading-relaxed">
+        기록·퀘스트 +1 · 운동·공부 30분+ +2 · 올클리어 +2 · 연속 +1~3
+      </div>
+    </div>
+  </div>
+
+  <!-- Level-Up 3-Choice Perk Modal -->
+  <div id="levelUpModalOverlay" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="hud-frame hud-tier-2 w-full max-w-sm p-6 text-center">
+      <span class="hud-corner hud-tl"></span>
+      <span class="hud-corner hud-tr"></span>
+      <span class="hud-corner hud-bl"></span>
+      <span class="hud-corner hud-br"></span>
+
+      <div class="text-[11px] mono tracking-widest text-[#8a8a8a]">LEVEL UP</div>
+      <div id="levelUpTitle" class="mt-1 text-4xl font-black mono text-white">LV.2</div>
+      <div id="levelUpSub" class="mt-1 text-xs text-[#a3a3a3]">특전 1개 선택</div>
+
+      <div id="levelUpPerkChoices" class="mt-5 space-y-2 text-left"></div>
+    </div>
+  </div>
+
+  <!-- Screen Flash Overlay on Level Up -->
+  <div id="levelFlash" class="hidden fixed inset-0 bg-white pointer-events-none z-[60]"></div>
 
   <!-- In-page Modal -->
   <div id="modalOverlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -488,11 +717,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'bw_life_log_v1';
-      const DEFAULT_CHECKLIST = [
-        { id: 'chk_1', text: '물 1.5L 마시기' },
-        { id: 'chk_2', text: '스트레칭 10분' },
-        { id: 'chk_3', text: '책 10쪽 읽기' }
-      ];
+
 
       function getTodayStr() {
         const now = new Date();
@@ -557,7 +782,6 @@
           spend: null,
           exerciseMin: null,
           studyMin: null,
-          checkedIds: [],
           memo: ''
         };
       }
@@ -571,7 +795,6 @@
           rec.spend !== null ||
           rec.exerciseMin !== null ||
           rec.studyMin !== null ||
-          (rec.checkedIds && rec.checkedIds.length > 0) ||
           (rec.memo && rec.memo.trim() !== '')
         );
       }
@@ -588,23 +811,21 @@
         return c;
       }
 
-      function getCheckRate(rec) {
-        if (!rec || state.checklistItems.length === 0) return null;
-        if (!hasAnyData(rec)) return null;
-        const validIds = new Set(state.checklistItems.map((i) => i.id));
-        const checked = (rec.checkedIds || []).filter((id) => validIds.has(id)).length;
-        return (checked / state.checklistItems.length) * 100;
-      }
+
 
       let state = {
         selectedDate: getTodayStr(),
         activeTab: 'today',
         statsPeriod: 7,
         statsMetric: 'study',
-        checklistItems: [...DEFAULT_CHECKLIST],
+        heatmapMode: 'records',
         records: {},
         soundEnabled: true,
-        timer: { target: 'exercise', running: false, startedAt: null, elapsedMs: 0 }
+        lightMode: false,
+        unlockedBadges: [],
+        perks: {},
+        claimedLevel: 1,
+        timer: { target: 'exercise', running: false, startedAt: null, elapsedMs: 0, sleepDate: null }
       };
 
       let lastKnownLevel = 1;
@@ -619,14 +840,23 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
-              if (Array.isArray(parsed.checklistItems)) {
-                state.checklistItems = parsed.checklistItems;
-              }
               if (parsed.records && typeof parsed.records === 'object') {
                 state.records = parsed.records;
               }
               if (typeof parsed.soundEnabled === 'boolean') {
                 state.soundEnabled = parsed.soundEnabled;
+              }
+              if (typeof parsed.lightMode === 'boolean') {
+                state.lightMode = parsed.lightMode;
+              }
+              if (Array.isArray(parsed.unlockedBadges)) {
+                state.unlockedBadges = parsed.unlockedBadges;
+              }
+              if (parsed.perks && typeof parsed.perks === 'object') {
+                state.perks = parsed.perks;
+              }
+              if (typeof parsed.claimedLevel === 'number' && parsed.claimedLevel >= 1) {
+                state.claimedLevel = parsed.claimedLevel;
               }
               if (parsed.timer && typeof parsed.timer === 'object') {
                 state.timer = { ...state.timer, ...parsed.timer };
@@ -642,9 +872,12 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            checklistItems: state.checklistItems,
             records: state.records,
             soundEnabled: state.soundEnabled,
+            lightMode: state.lightMode,
+            unlockedBadges: state.unlockedBadges,
+            perks: state.perks,
+            claimedLevel: state.claimedLevel,
             timer: state.timer
           }));
         } catch (e) {
@@ -667,17 +900,17 @@
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
           if (type === 'levelup') {
-            [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
               const osc = audioCtx.createOscillator();
               const gain = audioCtx.createGain();
-              osc.type = 'triangle';
-              osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-              gain.gain.setValueAtTime(0.08, now + idx * 0.08);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.18);
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+              gain.gain.setValueAtTime(0.045, now + idx * 0.075);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.16);
               osc.connect(gain);
               gain.connect(audioCtx.destination);
-              osc.start(now + idx * 0.08);
-              osc.stop(now + idx * 0.08 + 0.19);
+              osc.start(now + idx * 0.075);
+              osc.stop(now + idx * 0.075 + 0.17);
             });
           } else {
             const osc = audioCtx.createOscillator();
@@ -692,6 +925,17 @@
             osc.stop(now + 0.065);
           }
         } catch (e) {}
+      }
+
+      function renderThemeMode() {
+        const isLight = Boolean(state.lightMode);
+        document.body.classList.toggle('theme-light', isLight);
+        const btn = document.getElementById('themeToggleBtn');
+        if (!btn) return;
+        btn.style.color = isLight ? '#000000' : '#a3a3a3';
+        btn.innerHTML = isLight
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
       }
 
       function renderSoundBtn() {
@@ -731,40 +975,431 @@
         const newLevel = calcLevelStats().level;
         if (newLevel > lastKnownLevel) {
           playFeedback('levelup');
+          triggerLevelFlash();
           showToast(`LEVEL UP · LV.${newLevel}`);
         }
         lastKnownLevel = newLevel;
+        checkNewBadges();
         renderLevelHud();
         renderDailyStatus();
+        if (newLevel > (state.claimedLevel || 1)) {
+          openLevelUpModal();
+        }
+      }
+
+      const RANK_TIERS = [
+        { minLv: 1,  maxLv: 2,  title: '관찰자' },
+        { minLv: 3,  maxLv: 5,  title: '기록자' },
+        { minLv: 6,  maxLv: 9,  title: '실천가' },
+        { minLv: 10, maxLv: 14, title: '집행자' },
+        { minLv: 15, maxLv: 19, title: '설계자' },
+        { minLv: 20, maxLv: 999, title: '마스터' }
+      ];
+
+      function getRankForLevel(level) {
+        return RANK_TIERS.find((t) => level >= t.minLv && level <= t.maxLv) || RANK_TIERS[0];
+      }
+
+      function needXpForLevel(level) {
+        return 10 + (level - 1) * 4;
+      }
+
+      function calcCurrentStreak() {
+        let streak = 0;
+        let cursor = getTodayStr();
+        if (!hasAnyData(state.records[cursor])) {
+          cursor = addDays(cursor, -1);
+        }
+        while (hasAnyData(state.records[cursor])) {
+          streak++;
+          cursor = addDays(cursor, -1);
+        }
+        return streak;
+      }
+
+      function getWeekStartStr(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const day = dt.getDay(); // 0=Sun..6=Sat
+        const diffToMon = day === 0 ? -6 : 1 - day;
+        return addDays(dateStr, diffToMon);
+      }
+
+      const PERK_DEFS = [
+        { id: 'focus_boost', title: '집중 가속', desc: '운동·공부 30분+ 시 EXP +1' },
+        { id: 'phone_bonus', title: '절제 보너스', desc: '휴대폰 미션 달성 시 EXP +1' },
+        { id: 'sleep_bonus', title: '수면 루틴', desc: '수면 7시간+ 달성 시 EXP +1' },
+        { id: 'all_clear',   title: '올클리어 부스트', desc: '6/6 입력 완료 시 EXP +1' },
+        { id: 'combo_amp',   title: '콤보 증폭', desc: '연속 기록 최대 보너스 +1' },
+        { id: 'quest_ease',  title: '난이도 완화', desc: '자동 미션 기준 1단계 완화' }
+      ];
+
+      function getPerkCount(id) {
+        return (state.perks && state.perks[id]) ? state.perks[id] : 0;
+      }
+
+      function getHudTier(level) {
+        if (level >= 6) return { tier: 3, cls: 'hud-tier-3', label: 'HUD TIER 3 · 도트 매트릭스' };
+        if (level >= 3) return { tier: 2, cls: 'hud-tier-2', label: 'HUD TIER 2 · 이중 프레임' };
+        return { tier: 1, cls: 'hud-tier-1', label: 'HUD TIER 1 · 단일 프레임' };
+      }
+
+      function triggerLevelFlash() {
+        const el = document.getElementById('levelFlash');
+        if (!el) return;
+        el.classList.remove('hidden', 'level-flash-active');
+        void el.offsetWidth;
+        el.classList.add('level-flash-active');
+        setTimeout(() => el.classList.add('hidden'), 460);
+      }
+
+      function evalAutoQuestsForDay(dateStr, rec, prevRec, entryLevel) {
+        const effectiveLv = Math.max(1, entryLevel - getPerkCount('quest_ease'));
+        const maxPhone = Math.max(90, 360 - (effectiveLv - 1) * 15);
+        const minFocus = Math.min(180, 30 + (effectiveLv - 1) * 10);
+
+        const phoneDone = rec && rec.phoneMin !== null && rec.phoneMin !== undefined && rec.phoneMin <= maxPhone;
+        const focusTotal = rec ? ((rec.exerciseMin || 0) + (rec.studyMin || 0)) : 0;
+        const focusDone = focusTotal >= minFocus;
+
+        let thirdTitle = '수면 7시간 이상';
+        let thirdDone = false;
+        if (prevRec && (prevRec.phoneMin !== null || prevRec.exerciseMin !== null || prevRec.studyMin !== null)) {
+          thirdTitle = '어제보다 나아지기';
+          const prevFocus = (prevRec.exerciseMin || 0) + (prevRec.studyMin || 0);
+          const betterPhone = rec && rec.phoneMin !== null && prevRec.phoneMin !== null && rec.phoneMin < prevRec.phoneMin;
+          const betterFocus = rec && (rec.exerciseMin !== null || rec.studyMin !== null) && focusTotal > prevFocus;
+          thirdDone = Boolean(betterPhone || betterFocus);
+        } else {
+          const sd = rec ? calcSleepDuration(rec.sleepTime, rec.wakeTime) : null;
+          thirdDone = sd !== null && sd >= 420;
+        }
+
+        return [
+          { title: `휴대폰 ${formatDuration(maxPhone)} 이하`, done: phoneDone },
+          { title: `운동·공부 ${formatDuration(minFocus)} 이상`, done: focusDone },
+          { title: thirdTitle, done: thirdDone }
+        ];
       }
 
       function calcLevelStats() {
-        let points = 0;
-        const dates = Object.keys(state.records);
-        for (const d of dates) {
+        let totalXp = 0;
+        const validDates = Object.keys(state.records).filter((d) => hasAnyData(state.records[d])).sort();
+
+        let prevDate = null;
+        let runStreak = 0;
+        let runningLevel = 1;
+        let runningRemXp = 0;
+
+        const dayMeta = {};
+        const weekTotals = {};
+
+        for (const d of validDates) {
           const r = state.records[d];
           if (!r) continue;
-          points += countFilledMetrics(r);
-          if (Array.isArray(r.checkedIds)) {
-            points += r.checkedIds.length;
+
+          if (prevDate && addDays(prevDate, 1) === d) {
+            runStreak++;
+          } else {
+            runStreak = 1;
+          }
+          prevDate = d;
+
+          const entryLevel = runningLevel;
+          const prevRec = state.records[addDays(d, -1)] || null;
+          const autoQuests = evalAutoQuestsForDay(d, r, prevRec, entryLevel);
+          const autoDoneCount = autoQuests.filter((q) => q.done).length;
+
+          const filledCount = countFilledMetrics(r);
+          let dayXp = filledCount + autoDoneCount * 2;
+          if (r.exerciseMin !== null && r.exerciseMin >= 30) dayXp += 2;
+          if (r.studyMin !== null && r.studyMin >= 30) dayXp += 2;
+          if (filledCount === 6) dayXp += 2 + getPerkCount('all_clear');
+          if (autoDoneCount === 3) dayXp += 2;
+          if ((r.exerciseMin || 0) >= 30 || (r.studyMin || 0) >= 30) dayXp += getPerkCount('focus_boost');
+          if (autoQuests[0] && autoQuests[0].done) dayXp += getPerkCount('phone_bonus');
+          const sd = calcSleepDuration(r.sleepTime, r.wakeTime);
+          if (sd !== null && sd >= 420) dayXp += getPerkCount('sleep_bonus');
+          dayXp += Math.min(3 + getPerkCount('combo_amp'), runStreak - 1);
+
+          // Track weekly focus minutes for weekly boss challenge
+          const wk = getWeekStartStr(d);
+          if (!weekTotals[wk]) weekTotals[wk] = { focusMin: 0, entryLevel };
+          weekTotals[wk].focusMin += (r.exerciseMin || 0) + (r.studyMin || 0);
+
+          totalXp += dayXp;
+          runningRemXp += dayXp;
+          while (runningRemXp >= needXpForLevel(runningLevel)) {
+            runningRemXp -= needXpForLevel(runningLevel);
+            runningLevel++;
+          }
+
+          dayMeta[d] = { entryLevel, autoDoneCount };
+        }
+
+        // Weekly challenge bonus (+10 EXP per cleared week)
+        for (const wk of Object.keys(weekTotals)) {
+          const wTarget = Math.min(900, 240 + (weekTotals[wk].entryLevel - 1) * 30);
+          if (weekTotals[wk].focusMin >= wTarget) {
+            totalXp += 10;
           }
         }
-        const level = Math.floor(points / 10) + 1;
-        const expStep = points % 10;
-        return { level, expStep };
+
+        let level = 1;
+        let remXp = totalXp;
+        while (remXp >= needXpForLevel(level)) {
+          remXp -= needXpForLevel(level);
+          level++;
+        }
+
+        const needXp = needXpForLevel(level);
+        const currentStreak = calcCurrentStreak();
+        const rank = getRankForLevel(level);
+
+        return { totalXp, level, currXp: remXp, needXp, currentStreak, rank, dayMeta, weekTotals };
       }
 
       function renderLevelHud() {
-        const { level, expStep } = calcLevelStats();
+        const { level, currXp, needXp } = calcLevelStats();
+        const hudEl = document.getElementById('levelHud');
+        const tierInfo = getHudTier(level);
+        hudEl.classList.remove('hud-tier-1', 'hud-tier-2', 'hud-tier-3');
+        hudEl.classList.add(tierInfo.cls);
         document.getElementById('levelLabel').textContent = `LV.${level}`;
-        document.getElementById('expText').textContent = `${expStep}/10`;
+        document.getElementById('expText').textContent = `${currXp}/${needXp}`;
 
+        const filledSegs = Math.min(10, Math.floor((currXp / needXp) * 10));
         const segContainer = document.getElementById('expSegments');
         let segHtml = '';
         for (let i = 0; i < 10; i++) {
-          segHtml += `<div class="exp-seg ${i < expStep ? 'filled' : ''}"></div>`;
+          segHtml += `<div class="exp-seg ${i < filledSegs ? 'filled' : ''}"></div>`;
         }
         segContainer.innerHTML = segHtml;
+      }
+
+      const BADGE_DEFS = [
+        { id: 'first',   title: '첫 기록',   desc: '첫 데이터 입력' },
+        { id: 'all6',    title: '올클리어',  desc: '하루 6개 모두 입력' },
+        { id: 'nospend', title: '무지출',    desc: '소비 0원 기록' },
+        { id: 'focus60', title: '몰입 1H',   desc: '운동·공부 60분+' },
+        { id: 'streak3', title: '3일 연속',  desc: '3일 연속 기록' },
+        { id: 'streak7', title: '7일 연속',  desc: '7일 연속 기록' },
+        { id: 'quest',   title: '퀘스트',    desc: '하루 퀘스트 100%' },
+        { id: 'lv5',     title: 'LV.5',      desc: '레벨 5 도달' }
+      ];
+
+      function computeEarnedBadgeIds() {
+        const validDates = Object.keys(state.records).filter((d) => hasAnyData(state.records[d])).sort();
+        const { level, dayMeta } = calcLevelStats();
+        const earned = new Set();
+        if (validDates.length >= 1) earned.add('first');
+        if (level >= 5) earned.add('lv5');
+
+        let prevDate = null;
+        let maxStreak = 0;
+        let run = 0;
+        for (const d of validDates) {
+          const r = state.records[d];
+          if (prevDate && addDays(prevDate, 1) === d) run++;
+          else run = 1;
+          prevDate = d;
+          if (run > maxStreak) maxStreak = run;
+
+          if (countFilledMetrics(r) === 6) earned.add('all6');
+          if (r.spend === 0) earned.add('nospend');
+          if ((r.exerciseMin || 0) >= 60 || (r.studyMin || 0) >= 60) earned.add('focus60');
+          if (dayMeta[d] && dayMeta[d].autoDoneCount >= 3) earned.add('quest');
+        }
+        if (maxStreak >= 3) earned.add('streak3');
+        if (maxStreak >= 7) earned.add('streak7');
+        return earned;
+      }
+
+      function checkNewBadges() {
+        const earned = computeEarnedBadgeIds();
+        const known = new Set(state.unlockedBadges || []);
+        let newlyUnlocked = null;
+        for (const b of BADGE_DEFS) {
+          if (earned.has(b.id) && !known.has(b.id)) {
+            known.add(b.id);
+            newlyUnlocked = b;
+          }
+        }
+        if (newlyUnlocked) {
+          state.unlockedBadges = Array.from(known);
+          saveState();
+          playFeedback('levelup');
+          showToast(`업적 해금 · ${newlyUnlocked.title}`);
+        }
+      }
+
+      function calcCharacterStats(currentStreak) {
+        const validDates = Object.keys(state.records).filter((d) => hasAnyData(state.records[d]));
+        const { dayMeta } = calcLevelStats();
+        let totalExMin = 0, totalStudyMin = 0, exDays = 0, studyDays = 0;
+        let phoneScores = [], spendScores = [], sleepDays = 0, questRates = [];
+
+        for (const d of validDates) {
+          const r = state.records[d];
+          if (r.exerciseMin !== null && r.exerciseMin !== undefined && r.exerciseMin > 0) {
+            totalExMin += r.exerciseMin;
+            exDays++;
+          }
+          if (r.studyMin !== null && r.studyMin !== undefined && r.studyMin > 0) {
+            totalStudyMin += r.studyMin;
+            studyDays++;
+          }
+          if (r.phoneMin !== null && r.phoneMin !== undefined) {
+            phoneScores.push(Math.max(10, Math.min(100, Math.round(100 - (r.phoneMin / 4)))));
+          }
+          if (r.spend !== null && r.spend !== undefined) {
+            spendScores.push(Math.max(10, Math.min(100, Math.round(100 - (r.spend / 550)))));
+          }
+          if (r.sleepTime && r.wakeTime) {
+            sleepDays++;
+          }
+          if (dayMeta[d]) {
+            questRates.push((dayMeta[d].autoDoneCount / 3) * 100);
+          }
+        }
+
+        const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0);
+        const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+
+        const strScore = clamp((totalExMin / 300) * 60 + Math.min(40, exDays * 4));
+        const intScore = clamp((totalStudyMin / 600) * 60 + Math.min(40, studyDays * 4));
+        const ctrlArr = [...phoneScores, ...spendScores];
+        const ctrlScore = clamp(avg(ctrlArr));
+        const ruleScore = clamp(
+          (validDates.length ? (sleepDays / validDates.length) * 40 : 0) + avg(questRates) * 0.6
+        );
+        const gritScore = clamp(Math.min(60, validDates.length * 3) + Math.min(40, currentStreak * 5));
+
+        return [
+          { label: '체력', value: strScore },
+          { label: '지능', value: intScore },
+          { label: '절제', value: ctrlScore },
+          { label: '규칙', value: ruleScore },
+          { label: '꾸준함', value: gritScore }
+        ];
+      }
+
+      function openLevelModal() {
+        const { totalXp, level, currXp, needXp, currentStreak, rank } = calcLevelStats();
+        document.getElementById('rankTitleDisplay').textContent = rank.title;
+        document.getElementById('rankLevelSub').textContent = `LV.${level} · ${currXp} / ${needXp} EXP`;
+        document.getElementById('hudTierBadge').textContent = getHudTier(level).label;
+
+        const perkEntries = Object.entries(state.perks || {}).filter(([, cnt]) => cnt > 0);
+        const perkTotal = perkEntries.reduce((acc, [, cnt]) => acc + cnt, 0);
+        document.getElementById('perkCountText').textContent = `${perkTotal}`;
+        const perksWrap = document.getElementById('activePerksList');
+        if (perkEntries.length === 0) {
+          perksWrap.innerHTML = `<span class="text-[11px] text-[#555555]">LV.2 달성 시 특전 선택</span>`;
+        } else {
+          perksWrap.innerHTML = perkEntries.map(([id, cnt]) => {
+            const def = PERK_DEFS.find((p) => p.id === id);
+            if (!def) return '';
+            return `<span title="${def.desc}" class="px-2 py-1 rounded-lg bg-[#1a1a1a] border border-[#333333] text-[10px] text-white font-medium">${def.title}${cnt > 1 ? ` ×${cnt}` : ''}</span>`;
+          }).join('');
+        }
+        document.getElementById('rankTotalXp').textContent = `${totalXp}`;
+        const comboBonus = currentStreak > 0 ? Math.min(3, currentStreak - 1) : 0;
+        document.getElementById('rankComboBonus').textContent = comboBonus > 0 ? `${currentStreak}일 (+${comboBonus})` : `${currentStreak}일`;
+
+        const stats = calcCharacterStats(currentStreak);
+        document.getElementById('rankStatsList').innerHTML = stats.map((st) => `
+          <div class="flex items-center gap-2.5">
+            <span class="w-11 text-[11px] text-[#a3a3a3] shrink-0">${st.label}</span>
+            <div class="flex-1 h-1.5 bg-[#222222] rounded-full overflow-hidden">
+              <div class="h-full bg-white rounded-full transition-all duration-300" style="width: ${st.value}%;"></div>
+            </div>
+            <span class="w-7 text-right text-[11px] mono font-bold text-white">${st.value}</span>
+          </div>
+        `).join('');
+
+        const earned = computeEarnedBadgeIds();
+        document.getElementById('badgeCountText').textContent = `${earned.size}/${BADGE_DEFS.length}`;
+        document.getElementById('badgeGrid').innerHTML = BADGE_DEFS.map((b) => {
+          const ok = earned.has(b.id);
+          return `
+            <div title="${b.desc}" class="px-1.5 py-2 rounded-lg border text-center ${ok ? 'bg-white text-black border-white font-bold' : 'bg-[#171717] border-[#222222] text-[#4a4a4a]'}">
+              <div class="text-[10px] leading-tight truncate">${b.title}</div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('rankTierList').innerHTML = RANK_TIERS.map((t) => {
+          const isCurr = t.title === rank.title;
+          const isPassed = level > t.maxLv;
+          const rangeLabel = t.maxLv >= 999 ? `LV.${t.minLv}+` : `LV.${t.minLv}~${t.maxLv}`;
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${isCurr ? 'bg-white text-black border-white font-bold' : 'bg-[#121212] border-[#222222] text-[#777777]'}">
+              <span class="text-xs">${t.title}</span>
+              <span class="text-[11px] mono ${isCurr ? 'text-black' : isPassed ? 'text-[#555555]' : 'text-[#666666]'}">${rangeLabel}</span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('levelModalOverlay').classList.remove('hidden');
+      }
+
+      function closeLevelModal() {
+        document.getElementById('levelModalOverlay').classList.add('hidden');
+      }
+
+      function openLevelUpModal() {
+        const { level } = calcLevelStats();
+        const nextClaimLv = (state.claimedLevel || 1) + 1;
+        if (nextClaimLv > level) return;
+
+        const modal = document.getElementById('levelUpModalOverlay');
+        const tierInfo = getHudTier(nextClaimLv);
+        const prevTierInfo = getHudTier(nextClaimLv - 1);
+        document.getElementById('levelUpTitle').textContent = `LV.${nextClaimLv}`;
+        document.getElementById('levelUpSub').textContent =
+          tierInfo.tier > prevTierInfo.tier
+            ? `${tierInfo.label} 해금 · 특전 1개 선택`
+            : '특전 1개 선택';
+
+        const shuffled = [...PERK_DEFS].sort(() => Math.random() - 0.5).slice(0, 3);
+        const listEl = document.getElementById('levelUpPerkChoices');
+        listEl.innerHTML = shuffled.map((p) => {
+          const owned = getPerkCount(p.id);
+          return `
+            <button type="button" data-pick-perk="${p.id}" class="w-full p-3.5 rounded-xl bg-[#141414] border border-[#2a2a2a] hover:border-white hover:bg-[#1c1c1c] transition-all text-left flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-white">${p.title}${owned > 0 ? ` <span class="text-[#8a8a8a] font-normal">(${owned})</span>` : ''}</div>
+                <div class="mt-0.5 text-[11px] text-[#8a8a8a]">${p.desc}</div>
+              </div>
+              <span class="text-[10px] mono font-bold px-2 py-1 rounded-md bg-white text-black shrink-0">선택</span>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-pick-perk]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.dataset.pickPerk;
+            if (!state.perks) state.perks = {};
+            state.perks[pid] = (state.perks[pid] || 0) + 1;
+            state.claimedLevel = nextClaimLv;
+            playFeedback('check');
+            saveState();
+            const updatedLv = calcLevelStats().level;
+            lastKnownLevel = updatedLv;
+            renderLevelHud();
+            renderDailyStatus();
+            const def = PERK_DEFS.find((x) => x.id === pid);
+            showToast(`${def ? def.title : '특전'} 적용`);
+            if (updatedLv > state.claimedLevel) {
+              openLevelUpModal();
+            } else {
+              modal.classList.add('hidden');
+            }
+          });
+        });
+
+        modal.classList.remove('hidden');
       }
 
       function renderDateBar() {
@@ -800,9 +1435,35 @@
         document.getElementById('spendFormatted').textContent =
           rec.spend !== null && rec.spend !== undefined ? formatWon(rec.spend) : '';
 
-        const validIds = new Set(state.checklistItems.map((i) => i.id));
-        const checkedCount = (rec.checkedIds || []).filter((id) => validIds.has(id)).length;
-        document.getElementById('checklistProgress').textContent = `${checkedCount} / ${state.checklistItems.length}`;
+        // Render Auto Daily Quests & Weekly Challenge
+        const stats = calcLevelStats();
+        const meta = stats.dayMeta[state.selectedDate];
+        const entryLv = meta ? meta.entryLevel : stats.level;
+        const prevRec = state.records[addDays(state.selectedDate, -1)] || null;
+        const autoQuests = evalAutoQuestsForDay(state.selectedDate, rec, prevRec, entryLv);
+        const autoDone = autoQuests.filter((q) => q.done).length;
+        document.getElementById('checklistProgress').textContent = `${autoDone} / ${autoQuests.length}`;
+
+        const autoContainer = document.getElementById('autoQuestsList');
+        if (autoContainer) {
+          autoContainer.innerHTML = autoQuests.map((q) => `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${q.done ? 'bg-white/10 border-white text-white' : 'bg-[#121212] border-[#222222] text-[#8a8a8a]'}">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-sm ${q.done ? 'bg-white' : 'bg-[#333333]'}"></span>
+                <span class="text-xs font-medium">${escapeHtml(q.title)}</span>
+              </div>
+              <span class="text-[10px] mono font-bold ${q.done ? 'text-white' : 'text-[#555555]'}">${q.done ? 'CLEAR' : '+2'}</span>
+            </div>
+          `).join('');
+        }
+
+        const wk = getWeekStartStr(state.selectedDate);
+        const wkInfo = stats.weekTotals[wk] || { focusMin: 0, entryLevel: stats.level };
+        const wkTarget = Math.min(900, 240 + (wkInfo.entryLevel - 1) * 30);
+        const wkPct = Math.min(100, Math.round((wkInfo.focusMin / wkTarget) * 100));
+        document.getElementById('weeklyTargetLabel').textContent = `집중 ${formatDuration(wkTarget)}`;
+        document.getElementById('weeklyProgressText').textContent = wkInfo.focusMin >= wkTarget ? `CLEAR (+10)` : `${wkInfo.focusMin}/${wkTarget}분`;
+        document.getElementById('weeklyProgressBar').style.width = `${wkPct}%`;
       }
 
       function populateTodayInputs() {
@@ -829,37 +1490,7 @@
         document.getElementById('inputSpend').value = rec.spend !== null && rec.spend !== undefined ? rec.spend : '';
         document.getElementById('inputMemo').value = rec.memo || '';
 
-        renderChecklist();
         renderDailyStatus();
-      }
-
-      function renderChecklist() {
-        const container = document.getElementById('checklistContainer');
-        const rec = getRecord(state.selectedDate);
-        const checkedSet = new Set(rec.checkedIds || []);
-
-        if (state.checklistItems.length === 0) {
-          container.innerHTML = `<li class="py-6 text-center text-xs text-[#666666]">퀘스트 없음</li>`;
-          return;
-        }
-
-        container.innerHTML = state.checklistItems.map((item) => {
-          const isChecked = checkedSet.has(item.id);
-          return `
-            <li class="py-3 flex items-center justify-between gap-3">
-              <button type="button" data-toggle-check="${item.id}" class="flex-1 flex items-center gap-3 text-left active:scale-[0.99]">
-                <span class="check-square ${isChecked ? 'checked' : ''}">
-                  ${isChecked ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.8 8.8L9.8 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
-                </span>
-                <span class="text-sm ${isChecked ? 'line-through text-[#555555]' : 'text-white'}">${escapeHtml(item.text)}</span>
-              </button>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-edit-check="${item.id}" aria-label="수정" class="text-xs text-[#555555] hover:text-white px-1">&#9998;</button>
-                <button type="button" data-delete-check="${item.id}" aria-label="삭제" class="text-sm leading-none text-[#555555] hover:text-white px-1">&times;</button>
-              </div>
-            </li>
-          `;
-        }).join('');
       }
 
       function getFilteredDatesForStats() {
@@ -873,6 +1504,13 @@
       function renderHeatmap() {
         const grid = document.getElementById('heatmapGrid');
         if (!grid) return;
+
+        document.querySelectorAll('.heatmap-mode-btn').forEach((btn) => {
+          const active = btn.dataset.heatmapMode === state.heatmapMode;
+          btn.className = `heatmap-mode-btn px-2 py-0.5 rounded-full text-[10px] font-medium ${active ? 'bg-white text-black' : 'text-[#8a8a8a] hover:text-white'}`;
+        });
+
+        const { dayMeta } = calcLevelStats();
         const today = getTodayStr();
         const [ty, tm, td] = today.split('-').map(Number);
         const todayObj = new Date(ty, tm - 1, td);
@@ -890,22 +1528,31 @@
           const rec = state.records[d];
           const filled = countFilledMetrics(rec);
           const checkedCount = rec && Array.isArray(rec.checkedIds) ? rec.checkedIds.length : 0;
-          const score = filled + (checkedCount > 0 ? 1 : 0);
+          const autoDone = dayMeta[d] ? dayMeta[d].autoDoneCount : 0;
 
           let bgClass = 'bg-[#181818] border border-[#242424]';
-          if (score >= 6) bgClass = 'bg-[#ffffff]';
-          else if (score >= 4) bgClass = 'bg-[#bdbdbd]';
-          else if (score >= 2) bgClass = 'bg-[#7a7a7a]';
-          else if (score >= 1) bgClass = 'bg-[#3f3f3f]';
+          if (state.heatmapMode === 'missions') {
+            if (autoDone >= 3) bgClass = 'bg-[#ffffff]';
+            else if (autoDone === 2) bgClass = 'bg-[#bdbdbd]';
+            else if (autoDone === 1) bgClass = 'bg-[#666666]';
+            else if (filled > 0) bgClass = 'bg-[#2a2a2a]';
+          } else {
+            const score = filled + (checkedCount > 0 ? 1 : 0);
+            if (score >= 6) bgClass = 'bg-[#ffffff]';
+            else if (score >= 4) bgClass = 'bg-[#bdbdbd]';
+            else if (score >= 2) bgClass = 'bg-[#7a7a7a]';
+            else if (score >= 1) bgClass = 'bg-[#3f3f3f]';
+          }
 
           const isTodayRing = d === today ? 'ring-1 ring-white ring-offset-1 ring-offset-black' : '';
-          html += `<button type="button" data-heatmap-date="${d}" data-heatmap-count="${filled}" aria-label="${d} (${filled}/6)" class="heatmap-cell ${bgClass} ${isTodayRing}"></button>`;
+          html += `<button type="button" data-heatmap-date="${d}" data-heatmap-count="${filled}" data-heatmap-mission="${autoDone}" aria-label="${d} (${filled}/6)" class="heatmap-cell ${bgClass} ${isTodayRing}"></button>`;
         }
         grid.innerHTML = html;
       }
 
       function renderStatsTab() {
         renderHeatmap();
+        renderDailyStatus();
 
         document.querySelectorAll('.period-btn').forEach((btn) => {
           const active = Number(btn.dataset.period) === state.statsPeriod;
@@ -918,6 +1565,7 @@
         });
 
         const dates = getFilteredDatesForStats();
+        const { dayMeta } = calcLevelStats();
         const sleepVals = [], phoneVals = [], spendVals = [], exVals = [], studyVals = [], checkVals = [];
 
         for (const d of dates) {
@@ -928,8 +1576,7 @@
           if (r.spend !== null && r.spend !== undefined) spendVals.push(r.spend);
           if (r.exerciseMin !== null && r.exerciseMin !== undefined) exVals.push(r.exerciseMin);
           if (r.studyMin !== null && r.studyMin !== undefined) studyVals.push(r.studyMin);
-          const cr = getCheckRate(r);
-          if (cr !== null) checkVals.push(cr);
+          if (dayMeta[d]) checkVals.push((dayMeta[d].autoDoneCount / 3) * 100);
         }
 
         const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
@@ -1001,8 +1648,8 @@
             case 'checklist': {
               unitLabel = '%';
               chartType = 'line';
-              const cr = getCheckRate(r);
-              return cr !== null ? Math.round(cr) : null;
+              const { dayMeta } = calcLevelStats();
+              return dayMeta[d] ? Math.round((dayMeta[d].autoDoneCount / 3) * 100) : null;
             }
             default:
               return null;
@@ -1015,11 +1662,11 @@
             labels,
             datasets: [{
               data,
-              backgroundColor: chartType === 'bar' ? '#ffffff' : 'rgba(255,255,255,0.08)',
-              borderColor: '#ffffff',
+              backgroundColor: chartType === 'bar' ? (state.lightMode ? '#000000' : '#ffffff') : (state.lightMode ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)'),
+              borderColor: state.lightMode ? '#000000' : '#ffffff',
               borderWidth: chartType === 'line' ? 2 : 0,
               borderRadius: chartType === 'bar' ? 4 : 0,
-              pointBackgroundColor: '#ffffff',
+              pointBackgroundColor: state.lightMode ? '#000000' : '#ffffff',
               pointRadius: 3,
               fill: chartType === 'line',
               tension: 0.25,
@@ -1053,7 +1700,7 @@
               },
               y: {
                 beginAtZero: true,
-                grid: { color: '#1e1e1e' },
+                grid: { color: state.lightMode ? '#e5e5e5' : '#1e1e1e' },
                 ticks: { color: '#777777', font: { size: 11 } }
               }
             }
@@ -1071,17 +1718,18 @@
           return;
         }
 
+        const { dayMeta } = calcLevelStats();
         container.innerHTML = dates.map((d) => {
           const r = state.records[d];
           const dur = calcSleepDuration(r.sleepTime, r.wakeTime);
-          const rate = getCheckRate(r);
+          const autoDone = dayMeta[d] ? dayMeta[d].autoDoneCount : 0;
           const parts = [];
           if (r.sleepTime || r.wakeTime) parts.push(`수면 ${r.wakeTime || '?'}~${r.sleepTime || '?'}${dur !== null ? ` (${formatDuration(dur)})` : ''}`);
           if (r.phoneMin !== null && r.phoneMin !== undefined) parts.push(`휴대폰 ${formatDuration(r.phoneMin)}`);
           if (r.spend !== null && r.spend !== undefined) parts.push(`소비 ${formatWon(r.spend)}`);
           if (r.exerciseMin !== null && r.exerciseMin !== undefined) parts.push(`운동 ${formatDuration(r.exerciseMin)}`);
           if (r.studyMin !== null && r.studyMin !== undefined) parts.push(`공부 ${formatDuration(r.studyMin)}`);
-          if (rate !== null) parts.push(`퀘스트 ${Math.round(rate)}%`);
+          parts.push(`미션 ${autoDone}/3`);
 
           return `
             <button type="button" data-jump-date="${d}" class="w-full py-3.5 text-left hover:bg-[#171717] px-2 -mx-2 rounded-xl transition-colors flex flex-col gap-1">
@@ -1166,6 +1814,13 @@
         return t.running && t.startedAt ? t.elapsedMs + (Date.now() - t.startedAt) : t.elapsedMs;
       }
 
+      function formatNowHHMM() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
       function renderTimers() {
         const t = state.timer;
         const ms = getTimerElapsedMs();
@@ -1173,7 +1828,9 @@
 
         document.querySelectorAll('.timer-target-btn').forEach((btn) => {
           const active = btn.dataset.timerTarget === t.target;
-          btn.className = `timer-target-btn px-2.5 py-1 rounded-full text-xs font-medium ${active ? 'bg-white text-black' : 'text-[#8a8a8a] hover:text-white'}`;
+          const inFocus = Boolean(btn.closest('#focusOverlay'));
+          const padCls = inFocus ? 'px-3 py-1.5 text-xs' : 'px-2 py-1 text-[11px]';
+          btn.className = `timer-target-btn ${padCls} rounded-full font-medium ${active ? 'bg-white text-black' : 'text-[#8a8a8a] hover:text-white'}`;
         });
 
         const dispEl = document.getElementById('timerDisplay');
@@ -1181,22 +1838,23 @@
         if (dispEl) dispEl.textContent = clockStr;
         if (focusDispEl) focusDispEl.textContent = clockStr;
 
+        const runningLabel = t.target === 'sleep' ? '기상' : '정지';
         const toggleEl = document.getElementById('timerToggleBtn');
         const focusToggleEl = document.getElementById('focusToggleBtn');
         if (toggleEl) {
-          toggleEl.textContent = t.running ? '정지' : '시작';
+          toggleEl.textContent = t.running ? runningLabel : '시작';
           toggleEl.className = t.running
             ? 'px-3.5 py-1.5 rounded-full bg-[#242424] border border-white text-white text-xs font-bold active:scale-95'
             : 'px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-[#e5e5e5] active:scale-95';
         }
         if (focusToggleEl) {
-          focusToggleEl.textContent = t.running ? '정지' : '시작';
+          focusToggleEl.textContent = t.running ? runningLabel : '시작';
           focusToggleEl.className = t.running
             ? 'flex-1 h-12 rounded-full bg-[#242424] border border-white text-white text-sm font-bold active:scale-95'
             : 'flex-1 h-12 rounded-full bg-white text-black text-sm font-bold hover:bg-[#e5e5e5] active:scale-95';
         }
 
-        const canSave = ms >= 1000 && !t.running;
+        const canSave = t.target !== 'sleep' && ms >= 1000 && !t.running;
         ['timerSaveBtn', 'timerResetBtn', 'focusSaveBtn', 'focusResetBtn'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.classList.toggle('hidden', !canSave);
@@ -1215,6 +1873,40 @@
 
       function toggleTimer() {
         const t = state.timer;
+        if (t.target === 'sleep') {
+          const hhmm = formatNowHHMM();
+          if (t.running) {
+            const targetDate = t.sleepDate || state.selectedDate;
+            t.running = false;
+            t.startedAt = null;
+            t.elapsedMs = 0;
+            t.sleepDate = null;
+            playFeedback('check');
+            saveState();
+            renderTimers();
+            syncTimerInterval();
+            updateRecord(targetDate, { wakeTime: hhmm });
+            populateTodayInputs();
+            const rec = getRecord(targetDate);
+            const dur = calcSleepDuration(rec.sleepTime, rec.wakeTime);
+            showToast(dur !== null ? `기상 ${hhmm} · ${formatDuration(dur)}` : `기상 ${hhmm}`);
+            return;
+          } else {
+            t.running = true;
+            t.startedAt = Date.now();
+            t.elapsedMs = 0;
+            t.sleepDate = state.selectedDate;
+            playFeedback('tap');
+            saveState();
+            renderTimers();
+            syncTimerInterval();
+            updateRecord(t.sleepDate, { sleepTime: hhmm });
+            populateTodayInputs();
+            showToast(`취침 ${hhmm}`);
+            return;
+          }
+        }
+
         if (t.running) {
           t.elapsedMs = getTimerElapsedMs();
           t.running = false;
@@ -1267,10 +1959,11 @@
         }
         const headers = ['날짜', '기상', '취침', '수면(분)', '휴대폰(분)', '소비(원)', '운동(분)', '공부(분)', '퀘스트(%)', '메모'];
         const rows = [headers.join(',')];
+        const { dayMeta } = calcLevelStats();
         for (const d of dates) {
           const r = state.records[d];
           const dur = calcSleepDuration(r.sleepTime, r.wakeTime);
-          const rate = getCheckRate(r);
+          const autoDone = dayMeta[d] ? dayMeta[d].autoDoneCount : 0;
           rows.push([
             d,
             r.wakeTime || '',
@@ -1280,7 +1973,7 @@
             r.spend !== null && r.spend !== undefined ? r.spend : '',
             r.exerciseMin !== null && r.exerciseMin !== undefined ? r.exerciseMin : '',
             r.studyMin !== null && r.studyMin !== undefined ? r.studyMin : '',
-            rate !== null ? Math.round(rate) : '',
+            Math.round((autoDone / 3) * 100),
             csvEscape(r.memo || '')
           ].join(','));
         }
@@ -1306,6 +1999,15 @@
         document.getElementById('nextDateBtn').addEventListener('click', () => selectDate(addDays(state.selectedDate, 1)));
         document.getElementById('datePicker').addEventListener('change', (e) => selectDate(e.target.value));
 
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          state.lightMode = !state.lightMode;
+          saveState();
+          renderThemeMode();
+          if (state.activeTab === 'stats') renderStatsTab();
+          playFeedback('tap');
+          showToast(state.lightMode ? '화이트 모드' : '블랙 모드');
+        });
+
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
           state.soundEnabled = !state.soundEnabled;
           saveState();
@@ -1317,6 +2019,10 @@
         // Timer & Focus overlay controls
         document.querySelectorAll('.timer-target-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (state.timer.running) {
+              showToast('타이머 종료 후 변경하세요');
+              return;
+            }
             state.timer.target = btn.dataset.timerTarget;
             playFeedback('tap');
             saveState();
@@ -1348,6 +2054,49 @@
         });
         document.getElementById('inputWake').addEventListener('input', (e) => {
           updateRecord(state.selectedDate, { wakeTime: e.target.value });
+        });
+
+        [
+          ['inputPhoneH', 'inputPhoneM', 'phoneMin'],
+          ['inputExerciseH', 'inputExerciseM', 'exerciseMin'],
+          ['inputStudyH', 'inputStudyM', 'studyMin']
+        ].forEach(([hId, mId, field]) => {
+          const hEl = document.getElementById(hId);
+          const mEl = document.getElementById(mId);
+          hEl.addEventListener('input', () => {
+            if (hEl.value.length >= 1) mEl.focus();
+          });
+          mEl.addEventListener('input', () => {
+            const mVal = parseInt(mEl.value, 10);
+            if (!Number.isNaN(mVal) && mVal >= 60) {
+              const extraH = Math.floor(mVal / 60);
+              const remM = mVal % 60;
+              const currH = Math.max(0, parseInt(hEl.value || '0', 10) || 0);
+              const nextH = currH + extraH;
+              hEl.value = nextH;
+              mEl.value = remM;
+              updateRecord(state.selectedDate, { [field]: nextH * 60 + remM });
+            }
+          });
+          [hEl, mEl].forEach((el) => {
+            el.addEventListener('focus', () => el.select());
+          });
+        });
+
+        document.getElementById('copyPrevSleepBtn').addEventListener('click', () => {
+          const prevDate = addDays(state.selectedDate, -1);
+          const prevRec = state.records[prevDate];
+          if (!prevRec || (!prevRec.wakeTime && !prevRec.sleepTime)) {
+            showToast('어제 수면 기록 없음');
+            return;
+          }
+          playFeedback('tap');
+          updateRecord(state.selectedDate, {
+            wakeTime: prevRec.wakeTime || '',
+            sleepTime: prevRec.sleepTime || ''
+          });
+          populateTodayInputs();
+          showToast('어제 수면 복사됨');
         });
 
         ['inputPhoneH', 'inputPhoneM'].forEach((id) => {
@@ -1389,66 +2138,6 @@
           updateRecord(state.selectedDate, { memo: e.target.value });
         });
 
-        document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const input = document.getElementById('newChecklistInput');
-          const text = input.value.trim();
-          if (!text) return;
-          state.checklistItems.push({ id: `chk_${Date.now()}`, text });
-          input.value = '';
-          saveState();
-          renderChecklist();
-          renderDailyStatus();
-        });
-
-        document.getElementById('checklistContainer').addEventListener('click', (e) => {
-          const toggleBtn = e.target.closest('[data-toggle-check]');
-          if (toggleBtn) {
-            const id = toggleBtn.dataset.toggleCheck;
-            const rec = getRecord(state.selectedDate);
-            const set = new Set(rec.checkedIds || []);
-            if (set.has(id)) set.delete(id);
-            else set.add(id);
-            playFeedback('check');
-            updateRecord(state.selectedDate, { checkedIds: Array.from(set) });
-            renderChecklist();
-            return;
-          }
-
-          const editBtn = e.target.closest('[data-edit-check]');
-          if (editBtn) {
-            const id = editBtn.dataset.editCheck;
-            const item = state.checklistItems.find((i) => i.id === id);
-            if (!item) return;
-            openModal({
-              title: '퀘스트 수정',
-              desc: '항목 이름을 수정합니다.',
-              showInput: true,
-              initialValue: item.text,
-              confirmText: '저장',
-              onConfirm: () => {
-                const newVal = document.getElementById('modalInput').value.trim();
-                if (newVal) {
-                  item.text = newVal;
-                  saveState();
-                  renderChecklist();
-                }
-                closeModal();
-              }
-            });
-            return;
-          }
-
-          const delBtn = e.target.closest('[data-delete-check]');
-          if (delBtn) {
-            const id = delBtn.dataset.deleteCheck;
-            state.checklistItems = state.checklistItems.filter((i) => i.id !== id);
-            saveState();
-            renderChecklist();
-            renderDailyStatus();
-          }
-        });
-
         // Stats tab controls
         document.querySelectorAll('.period-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1464,10 +2153,17 @@
           renderStatsTab();
         });
 
+        document.querySelectorAll('.heatmap-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.heatmapMode = btn.dataset.heatmapMode;
+            renderHeatmap();
+          });
+        });
+
         document.getElementById('heatmapGrid').addEventListener('mouseover', (e) => {
           const cell = e.target.closest('[data-heatmap-date]');
           if (!cell) return;
-          document.getElementById('heatmapHoverInfo').textContent = `${cell.dataset.heatmapDate} · ${cell.dataset.heatmapCount}/6`;
+          document.getElementById('heatmapHoverInfo').textContent = `${cell.dataset.heatmapDate} · ${cell.dataset.heatmapCount}/6 · 미션 ${cell.dataset.heatmapMission}/3`;
         });
         document.getElementById('heatmapGrid').addEventListener('click', (e) => {
           const cell = e.target.closest('[data-heatmap-date]');
@@ -1488,8 +2184,9 @@
         document.getElementById('exportJsonBtn').addEventListener('click', () => {
           const payload = JSON.stringify({
             exportedAt: new Date().toISOString(),
-            checklistItems: state.checklistItems,
-            records: state.records
+            records: state.records,
+            perks: state.perks,
+            claimedLevel: state.claimedLevel
           }, null, 2);
           const blob = new Blob([payload], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
@@ -1511,8 +2208,9 @@
             try {
               const parsed = JSON.parse(String(reader.result));
               if (parsed && typeof parsed === 'object' && parsed.records) {
-                if (Array.isArray(parsed.checklistItems)) state.checklistItems = parsed.checklistItems;
                 state.records = parsed.records;
+                state.perks = parsed.perks && typeof parsed.perks === 'object' ? parsed.perks : {};
+                state.claimedLevel = typeof parsed.claimedLevel === 'number' ? parsed.claimedLevel : Math.max(1, calcLevelStats().level);
                 saveState();
                 lastKnownLevel = calcLevelStats().level;
                 renderLevelHud();
@@ -1537,7 +2235,9 @@
             confirmText: '초기화',
             onConfirm: () => {
               state.records = {};
-              state.checklistItems = [...DEFAULT_CHECKLIST];
+              state.perks = {};
+              state.claimedLevel = 1;
+              state.unlockedBadges = [];
               saveState();
               lastKnownLevel = 1;
               renderLevelHud();
@@ -1546,6 +2246,22 @@
               showToast('초기화했습니다');
             }
           });
+        });
+
+        document.getElementById('levelHud').addEventListener('click', () => {
+          playFeedback('tap');
+          openLevelModal();
+        });
+        document.getElementById('levelHud').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            playFeedback('tap');
+            openLevelModal();
+          }
+        });
+        document.getElementById('closeLevelModalBtn').addEventListener('click', closeLevelModal);
+        document.getElementById('levelModalOverlay').addEventListener('click', (e) => {
+          if (e.target.id === 'levelModalOverlay') closeLevelModal();
         });
 
         document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
@@ -1559,12 +2275,16 @@
 
       loadState();
       bindEvents();
+      renderThemeMode();
       renderSoundBtn();
       renderLevelHud();
       renderDateBar();
       populateTodayInputs();
       renderTimers();
       syncTimerInterval();
+      if (calcLevelStats().level > (state.claimedLevel || 1)) {
+        openLevelUpModal();
+      }
 
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         window.addEventListener('load', () => {
