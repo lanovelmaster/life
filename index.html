@@ -452,13 +452,18 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.4rem;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 0.5rem;
     }
-    .focus-card-large input[type="number"],
-    .focus-card-large input[type="time"] {
-      font-size: 2rem;
+    .focus-card-large input[type="number"] {
+      font-size: 1.85rem;
       font-weight: 700;
       line-height: 1.15;
+    }
+    #cardSleep.focus-card-large input[type="number"] {
+      width: 2.8rem;
+      font-size: 1.65rem;
     }
     .focus-card-large #inputMemo {
       flex: 1;
@@ -554,13 +559,21 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="app-input-box px-3 py-2">
-            <label for="inputSleep" class="block text-[11px] text-[#8a8a8a] mb-0.5">취침</label>
-            <input id="inputSleep" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
+          <div class="app-input-box px-2.5 py-2">
+            <div class="text-[11px] text-[#8a8a8a] mb-1 text-center">취침</div>
+            <div class="flex items-center justify-center gap-0.5">
+              <input id="inputSleepH" type="number" inputmode="numeric" min="0" max="23" placeholder="23" aria-label="취침 시(24시간)" class="w-10 text-center text-base font-bold mono bg-transparent text-white placeholder-[#444444] focus:outline-none" />
+              <span class="text-sm font-bold text-[#666666]">:</span>
+              <input id="inputSleepM" type="number" inputmode="numeric" min="0" max="59" placeholder="00" aria-label="취침 분" class="w-10 text-center text-base font-bold mono bg-transparent text-white placeholder-[#444444] focus:outline-none" />
+            </div>
           </div>
-          <div class="app-input-box px-3 py-2">
-            <label for="inputWake" class="block text-[11px] text-[#8a8a8a] mb-0.5">기상</label>
-            <input id="inputWake" type="time" class="w-full text-sm font-medium mono bg-transparent text-white focus:outline-none" />
+          <div class="app-input-box px-2.5 py-2">
+            <div class="text-[11px] text-[#8a8a8a] mb-1 text-center">기상</div>
+            <div class="flex items-center justify-center gap-0.5">
+              <input id="inputWakeH" type="number" inputmode="numeric" min="0" max="23" placeholder="07" aria-label="기상 시(24시간)" class="w-10 text-center text-base font-bold mono bg-transparent text-white placeholder-[#444444] focus:outline-none" />
+              <span class="text-sm font-bold text-[#666666]">:</span>
+              <input id="inputWakeM" type="number" inputmode="numeric" min="0" max="59" placeholder="00" aria-label="기상 분" class="w-10 text-center text-base font-bold mono bg-transparent text-white placeholder-[#444444] focus:outline-none" />
+            </div>
           </div>
         </div>
       </section>
@@ -1701,8 +1714,20 @@
 
       function populateTodayInputs() {
         const rec = getRecord(state.selectedDate);
-        document.getElementById('inputSleep').value = rec.sleepTime || '';
-        document.getElementById('inputWake').value = rec.wakeTime || '';
+        const setTimeHM = (hId, mId, timeStr) => {
+          const hEl = document.getElementById(hId);
+          const mEl = document.getElementById(mId);
+          if (timeStr && timeStr.includes(':')) {
+            const [hh, mm] = timeStr.split(':');
+            hEl.value = hh;
+            mEl.value = mm;
+          } else {
+            hEl.value = '';
+            mEl.value = '';
+          }
+        };
+        setTimeHM('inputSleepH', 'inputSleepM', rec.sleepTime);
+        setTimeHM('inputWakeH', 'inputWakeM', rec.wakeTime);
 
         const setHM = (hId, mId, totalMin) => {
           const hEl = document.getElementById(hId);
@@ -2299,12 +2324,50 @@
           document.getElementById('focusOverlay').classList.add('hidden');
         });
 
-        // Metric inputs
-        document.getElementById('inputSleep').addEventListener('input', (e) => {
-          updateRecord(state.selectedDate, { sleepTime: e.target.value });
-        });
-        document.getElementById('inputWake').addEventListener('input', (e) => {
-          updateRecord(state.selectedDate, { wakeTime: e.target.value });
+        // Metric inputs (24-hour Sleep / Wake)
+        [
+          ['inputSleepH', 'inputSleepM', 'sleepTime'],
+          ['inputWakeH', 'inputWakeM', 'wakeTime']
+        ].forEach(([hId, mId, field]) => {
+          const hEl = document.getElementById(hId);
+          const mEl = document.getElementById(mId);
+          const syncTime = () => {
+            if (hEl.value === '' && mEl.value === '') {
+              updateRecord(state.selectedDate, { [field]: '' });
+              return;
+            }
+            const h = Math.min(23, Math.max(0, parseInt(hEl.value || '0', 10) || 0));
+            const m = Math.min(59, Math.max(0, parseInt(mEl.value || '0', 10) || 0));
+            updateRecord(state.selectedDate, {
+              [field]: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
+            });
+          };
+          hEl.addEventListener('input', () => {
+            if (hEl.value.length > 2) hEl.value = hEl.value.slice(0, 2);
+            const hNum = parseInt(hEl.value, 10);
+            if (!Number.isNaN(hNum) && hNum > 23) hEl.value = '23';
+            syncTime();
+            if (hEl.value.length >= 2) mEl.focus();
+          });
+          mEl.addEventListener('input', () => {
+            if (mEl.value.length > 2) mEl.value = mEl.value.slice(0, 2);
+            const mNum = parseInt(mEl.value, 10);
+            if (!Number.isNaN(mNum) && mNum > 59) mEl.value = '59';
+            syncTime();
+          });
+          hEl.addEventListener('blur', () => {
+            if (hEl.value !== '') {
+              const h = Math.min(23, Math.max(0, parseInt(hEl.value, 10) || 0));
+              hEl.value = String(h).padStart(2, '0');
+            }
+          });
+          mEl.addEventListener('blur', () => {
+            if (mEl.value !== '') {
+              const m = Math.min(59, Math.max(0, parseInt(mEl.value, 10) || 0));
+              mEl.value = String(m).padStart(2, '0');
+            }
+          });
+          [hEl, mEl].forEach((el) => el.addEventListener('focus', () => el.select()));
         });
 
         [
